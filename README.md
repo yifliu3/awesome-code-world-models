@@ -13,9 +13,9 @@
 
 </div>
 
-**339 papers** and **11 project releases**.
+**350 papers** and **11 project releases**.
 
-**Last literature search: November 28, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
+**Last literature search: November 29, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
 
 ## Contents
 
@@ -449,6 +449,11 @@ Official projects connected to code-defined worlds, including projects without a
   Generates complete simulation code from language using a factored POMDP representation to select relevant state and functions for each construction step, then trains agents in the generated environments.\
   [Paper](https://arxiv.org/abs/2409.17652) · [Project](https://cs.stanford.edu/~sunfanyun/factorsim/) · [Repository](https://github.com/sunfanyunn/FactorSim)
 
+- **[2024-07-18] Model-based Policy Optimization using Symbolic World Model** — `Core`\
+  Infers symbolic next-state expressions from observed transitions, fits their constants, selects candidate models, and executes short rollouts to train a continuous-control policy.\
+  [Paper](https://arxiv.org/abs/2407.13518)\
+  *Scope and release note: Uses handcrafted state mappings and supplied reward functions; some expression generators are pretrained on the target environment’s dynamics. No official implementation destination was verified.*
+
 - **[2024-05-24] Generating Code World Models with Large Language Models Guided by Monte Carlo Tree Search** — `Core` · **GIF-MCTS / CWMB**  
   Introduces a generate–improve–fix search procedure for Python world models and a benchmark spanning 18 reinforcement-learning environments.  
   [Paper](https://arxiv.org/abs/2405.15383)
@@ -765,6 +770,11 @@ These papers construct executable environments; their goals differ from identify
   Coordinates reconstruction tools and simulator inspection to turn captures or dynamic videos into interactive scenes, adding articulation, approximate physical properties, scene variants, and scripted demonstrations.\
   [Paper](https://arxiv.org/abs/2610.34745)
 
+- **[2026-10-23] SceneBloom: Agentic Indoor Environment Generation with Realistic and Diverse Layouts for Embodied Learning** — `Construction`\
+  Samples visual proposals for functional room zones, compiles their object relations into fitted 3D layouts, and evaluates the resulting environments through physical settling and robot-navigation training.\
+  [Paper](https://arxiv.org/abs/2610.32978) · [Project](https://tinaliu0123.github.io/scenebloom/) · [Repository](https://github.com/Tinaliu0123/scenebloom)\
+  *Scope and release note: This constructs environments under supplied physics rather than learning transition laws. Generation and Habitat-export source are available; the released Habitat export is a combined scene mesh, distinct from the paper’s object-level stability evaluation.*
+
 - **[2026-10-22] WorldMirror: Agentic Real-to-Sim Generation of Interactive Worlds from In-the-Wild Robot Demonstrations** — `Construction`  
   Reconstructs robot demonstrations as executable world programs, combining camera-anchored scene decomposition, specialist reconstruction tools, and verification-guided repair to support physical interaction and trajectory replay.  
   [Paper](https://arxiv.org/abs/2610.31834) · [Project](https://worldmirror-page.github.io/)
@@ -810,6 +820,11 @@ These papers construct executable environments; their goals differ from identify
   [Paper](https://arxiv.org/abs/2610.05033) · [Project](https://aigeeksgroup.github.io/Code2Games/) · [Repository](https://github.com/AIGeeksGroup/Code2Games) · [Benchmark assets](https://huggingface.co/datasets/AIGeeksGroup/GameCode4D)\
   *Release note: The inspected source implements Blender-world staging, motion, and video generation. A complete released Unreal reconstruction pipeline was not verified as of November 24, 2026.*
 
+- **[2026-10-04] ArticuTable: Generating Instance-Level Interactive Rigid-Articulated 3D Tabletop Scenes from a Single Image** — `Construction`\
+  Recovers object parts, joint axes, and motion limits from image-generated meshes, exports articulated URDF assets, and aligns them into tabletop scenes for physical interaction.\
+  [Paper](https://arxiv.org/abs/2610.05249) · [Project](https://johnnyboy1013.github.io/articutable-project/) · [Repository](https://github.com/bryceyin13/articutable-code)\
+  *Scope and release note: Construction and articulation source are available; external perception/generation models, model services, Blender, and simulation tools are required. Joint fitting configures supplied physics rather than discovering physical laws.*
+
 - **[2026-10-03] EnvDreamer: Large-Scale Multimodal-to-Environment Generation for Embodied AI** — `Construction`  
   Compiles language- and image-conditioned scene plans and task specifications into executable Unreal Engine environments, iteratively checking playability, physical consistency, and task completion.  
   [Paper](https://arxiv.org/abs/2610.04301)
@@ -817,6 +832,11 @@ These papers construct executable environments; their goals differ from identify
 - **[2026-10-02] RoboChemGym: A Protocol-Driven Generative Simulation Framework for Long-Horizon Chemical Manipulation** — `Construction`\
   Instantiates laboratory scenes and executable manipulation sequences from protocols, refining asset placement and controller parameters through simulation feedback to generate demonstrations; physical laws and action primitives come from existing components.\
   [Paper](https://arxiv.org/abs/2610.02708)
+
+- **[2026-10-01] LiteReality-Agent: An Agentic System for Interactable 3D Indoor Scene Reconstruction** — `Construction`\
+  Reconstructs rooms from RGB-D scans by revising a persistent Python scene program, generating articulated objects, checking supports and collisions, and exporting bodies, joints, and physical parameters to MuJoCo.\
+  [Paper](https://arxiv.org/abs/2610.01863) · [Project](https://litereality.github.io/agent/) · [Repository](https://github.com/LiteReality/LiteReality-Agent/)\
+  *Scope and release note: Source includes reconstruction and physical-scene export; execution requires external agent/model services and Blender. Missing object physics falls back to estimated properties, so simulator compatibility does not establish a calibrated physical twin.*
 
 - **[2026-09-29] Real2Gym: Building Gyms from Videos, Bringing Skills to Robots** — `Construction`  
   Reconstructs Blender and MuJoCo environments from human or robot demonstrations, validates interactions and scene variations through native physics, and uses the resulting gyms for feedback-driven manipulation skill development.  
@@ -840,6 +860,11 @@ These papers construct executable environments; their goals differ from identify
 - **[2026-09-27] WorldAgent: Verification-Guided Agentic Physical World Construction** — `Construction`\
   Expands text into entity contracts, scene relations, and causal event requirements, then constructs and simulates the world while geometry and state checks guide specification repair and re-execution.\
   [Paper](https://arxiv.org/abs/2609.33208)
+
+- **[2026-09-21] Fysiverse-3D-SimReady Technical Report: Agentic Physical Simulation for Pragmatic 3D World Reconstruction** — `Construction`\
+  Aligns image-generated objects with gravity and the source camera, repairs contact geometry, and turns scene-specific goals into validated physical parameters and initial conditions for simulated rollouts.\
+  [Paper](https://arxiv.org/abs/2609.31715) · [Project](https://fysics-ai.github.io/Fysiverse-3D-project-page/) · [Repository](https://github.com/Fysics-AI/Fysiverse-3D-SimReady)\
+  *Scope and release note: Reconstruction and simulation-assistance source are available; SAPIEN and Blender supply execution. The runner requires a complete local scene session, while the lightweight viewer package can omit collision inputs; external models and services are required.*
 
 - **[2026-09-19] DiagGen: Agentic Generation of Deformable Assets with Sim-based Diagnostics for Robotic Simulation** — `Construction`\
   Builds part-aware deformable assets with physical parameters, probes selected regions in a simulator, and routes observed response failures back to geometry, material, or mesh generation before exporting the revised asset.\
@@ -883,9 +908,19 @@ These papers construct executable environments; their goals differ from identify
   [Paper](https://arxiv.org/abs/2607.16355) · [Project](https://iapple233.github.io/PhysAgent) · [Repository](https://github.com/IApple233/PhysAgent)\
   *Scope and release note: Single-case agent and simulation source are available; external reconstruction models, Genesis, video weights, and model-service access are required. Distinct from the June PhysAgent paper below.*
 
+- **[2026-07-08] EmbodiedGen V2: An Agentic, Simulation-Ready 3D World Engine for Embodied AI** — `Construction`\
+  Composes task-conditioned scene graphs, physical assets, and interaction affordances into simulator environments, maintaining editable world state through bounded tool calls and geometry and physics checks.\
+  [Paper](https://arxiv.org/abs/2607.07459) · [Project](https://horizonrobotics.github.io/EmbodiedGen) · [Repository](https://github.com/HorizonRobotics/EmbodiedGen)\
+  *Scope and release note: Generation, editing, export, and parallel-simulation source are available, with external models and simulator dependencies. This constructs worlds under supplied dynamics; July 12 and August 18 are revisions of the July 8 submission.*
+
 - **[2026-07-02] SimWorlds: A Multi-Agent System for Dynamic 3D Scene Creation** — `Construction`\
   Generates editable dynamic Blender scenes through staged planning, coding, and review, using a deterministic scene protocol and runtime inspection to detect motion and mechanism failures; introduces 4DBuildBench.\
   [Paper](https://arxiv.org/abs/2607.01766) · [Project](https://dynsimworlds.github.io/)
+
+- **[2026-06-23] PatternGSL: A Structured Specification Language for Template-Free and Simulation-Ready 3D Garments** — `Construction`\
+  Predicts a structured sewing specification with panel geometry and explicit stitch connections from an image, decodes it with deterministic validity checks, and simulates draping and pattern edits under a fixed cloth protocol.\
+  [Paper](https://arxiv.org/abs/2606.24564) · [Project](https://lagrangeli.github.io/PatternGSL/) · [Placeholder repository](https://github.com/Lagrangeli/PatternGSL)\
+  *Scope and release note: The representation specifies a deformable physical asset rather than learning cloth dynamics. The linked repository contains the project website and a brief implementation README; method code and data-processing scripts remain unverified.*
 
 - **[2026-06-16] MagicSim: A Unified Infrastructure for Executable Embodied Interaction** — `Construction`\
   Constructs executable worlds from declarative content, layout, behavior, and agent-interface specifications, coordinating reset/step state, robot controllers, planning, evaluation, and trajectory recording through a shared simulation runtime.\
@@ -1175,6 +1210,11 @@ These works are included for their explicit transition representations and verif
   Combines candidate sampling with iterative refinement to generate PDDL domains usable by classical planners.  
   [Paper](https://arxiv.org/abs/2502.04728) · [Project](https://vmlpddl.github.io/) · [Repository](https://github.com/VMLPDDL/VML_PDDL)
 
+- **[2024-12-31] From Pixels to Predicates: Learning Symbolic World Models via Pretrained Vision-Language Models** — `Related` · **pix2pred**\
+  Proposes and evaluates visual predicates with a vision-language model, selects a compact predicate set while learning PDDL-style skill operators, and plans for new goals through the resulting abstract transition model.\
+  [Paper](https://arxiv.org/abs/2501.00296)\
+  *Scope and release note: Low-level skills and initial goal predicates are supplied; visual predicate classifiers remain neural. December 31, 2024 is the explicit v1 date despite the January identifier; no official implementation destination was verified.*
+
 - **[2024-10-30] VisualPredicator: Learning Abstract World Models with Neuro-Symbolic Predicates for Robot Planning** — `Related`\
   Invents Python predicates that combine visual queries with logical computation, learns action preconditions and effects from successful and failed interactions, and uses the resulting abstract transition model for robot planning with supplied motor skills.\
   [Paper](https://arxiv.org/abs/2410.23156) · [Repository](https://github.com/BasisResearch/predicators)
@@ -1217,10 +1257,20 @@ These works are included for their explicit transition representations and verif
   [Paper](https://arxiv.org/abs/2204.07835) · [Repository](https://github.com/galprz/SimQA)\
   *Scope and release note: These are question-specific process simulations under supplied textual rules, not recovered chemical kinetics. DSL execution and training source are available; dataset and pretrained-model downloads are external and were not verified.*
 
+- **[2022-03-07] Self-directed Learning of Action Models using Exploratory Planning** — `Related`\
+  Uses lifted relational contexts as exploration goals, learns action preconditions from encountered states, derives effects from state differences, and reuses the learned domain for further exploratory planning.\
+  [Paper](https://arxiv.org/abs/2203.03485)\
+  *Scope and release note: Assumes fully observable deterministic worlds with supplied objects, predicates, action signatures, and types. No official implementation destination was verified.*
+
 - **[2021-12-08] TempAMLSI : Temporal Action Model Learning based on Grammar Induction** — `Related`\
   Converts observed temporal action sequences into classical traces, learns preconditions and effects through grammar induction, and reconstructs durative PDDL operators that support overlapping actions.\
   [Paper](https://arxiv.org/abs/2112.04286)\
   *Scope and release note: Action names and constant durations are supplied; the learned model concerns temporal conditions and effects. No official implementation destination was verified.*
+
+- **[2021-11-09] Learning Numerical Action Models from Noisy Input Data** — `Related` · **PlanMiner-N**\
+  Filters noisy action traces, infers arithmetic state changes through symbolic regression, and reconciles rule-based pre-state and post-state descriptions into numeric planning operators.\
+  [Paper](https://arxiv.org/abs/2111.04997)\
+  *Scope and release note: Learns symbolic transition models from structured traces, with evaluation in supplied planning domains. No official implementation destination was verified.*
 
 - **[2020-11-26] AMLSI: A Novel Accurate Action Model Learning Algorithm** — `Related`\
   Queries an environment with feasible and failing action sequences, induces a state machine, and refines lifted PDDL preconditions and effects to support planning from partial or noisy observations.\
@@ -1550,6 +1600,11 @@ These works are included for their explicit transition representations and verif
   Tests predicted tool feedback and state edits against executor-produced service-environment transitions, supplying each sample with its true starting state and implementation context to isolate one-step simulation fidelity.\
   [Paper](https://arxiv.org/abs/2605.07247) · [Repository](https://github.com/cookieApril/EnvSimBench)\
   *Scope and release note: Benchmark data and evaluation source are available, but the README launcher path differs from the checked tree. Samples reset to recorded states, so the protocol does not measure compounding rollout error.*
+
+- **[2026-05-07] MANTRA: Synthesizing SMT-Validated Compliance Benchmarks for Tool-Using LLM Agents** — `Benchmark`\
+  Generates service-procedure transition systems and independent tool-trace checks from manuals, compiles both into bounded SMT constraints, and uses counterexamples to repair agent-evaluation tasks.\
+  [Paper](https://arxiv.org/abs/2605.06334) · [Benchmark and evaluation source](https://huggingface.co/datasets/mantra-anon/MANTRA)\
+  *Scope and release note: Bounded consistency checks do not prove faithfulness to the source manual. Evaluation source, environment packages, and test cases are available; the benchmark-generation and SMT-validation pipeline is not part of the inspected release.*
 
 - **[2026-04-26] PhysCodeBench: Benchmarking Physics-Aware Symbolic Simulation of 3D Scenes via Self-Corrective Multi-Agent Refinement** — `Benchmark`\
   Tests text-to-simulation programs across rigid, soft-body, fluid, and mechanical scenarios, measuring execution and rendered fidelity alongside engine-state assertions and conservation diagnostics; a cross-engine subset separates physical reasoning from API familiarity.\

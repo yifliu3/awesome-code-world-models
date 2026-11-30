@@ -13,9 +13,9 @@
 
 </div>
 
-**350 papers** and **11 project releases**.
+**360 papers** and **11 project releases**.
 
-**Last literature search: November 29, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
+**Last literature search: November 30, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
 
 ## Contents
 
@@ -250,10 +250,20 @@ Official projects connected to code-defined worlds, including projects without a
   Synthesizes Blender programs that specify a scene and its temporal evolution, executes them as visual drafts, and adapts a video editor to render those drafts with richer appearance.\
   [Paper](https://arxiv.org/abs/2607.27380) · [Repository](https://github.com/micky-li-hd/VideoCoCo)
 
+- **[2026-07-15] Automatic Ordinary Differential Equations Discovery For Biological Systems Using Large Language Model Powered Agentic System** — `Core` · **MEDA**\
+  Builds biological mechanism constraints and candidate polynomial ODEs from literature and optional time series, searches their structure and coefficients, and forward-simulates selected systems for trajectory and mechanism checks.\
+  [Paper](https://arxiv.org/abs/2607.13608) · [Repository](https://github.com/kronga/MEDA)\
+  *Scope and release note: The released search grammar is polynomial; matching trajectories can retain incorrect mechanisms. Search, reporting, and interface source are available and require external agent access.*
+
 - **[2026-07-07] World-Time Compute with Verified Code World Models** — `Core`  
   Uses verified executable worlds over symbolic states to generate exactly labeled trajectories for model training and studies the limits of cross-world transfer.  
   [Paper](https://arxiv.org/abs/2609.09163) · [Repository](https://github.com/quome-cloud/openworld)  
   *Date note: arXiv reports July 7, 2026 for v1 despite the `2609` identifier; the date above follows the submission history.*
+
+- **[2026-06-30] A Novel Method for Differential-Algebraic Dynamic Model Discovery in Power Systems: An LLM-Based Multi-Agent Collaborative Framework** — `Core` · **MA-LLM-DMD**\
+  Generates executable differential and algebraic equation candidates with multiple agents, fits their parameters, expands missing intermediate variables, and tests recovered power-system models through substituted time-domain simulation.\
+  [Paper](https://arxiv.org/abs/2606.31314)\
+  *Scope and release note: Evaluation uses simulated generator and inverter data with known differential states; this does not establish recovery from arbitrary field measurements. No official implementation destination was verified.*
 
 - **[2026-06-23] LLM-ACES: Closed-Loop Discovery of Dynamical Systems with LLM-Guided Adaptive Search** — `Core`\
   Uses language-model operator priors to guide symbolic regression of executable ODEs, then selects new initial conditions through disagreement between candidate rollouts and queries a supplied trajectory oracle.\
@@ -802,6 +812,11 @@ These papers construct executable environments; their goals differ from identify
   Compiles game designs into Phaser runtime scaffolds, interaction contracts, and tests, coordinating scene and asset creation before checking mechanics through browser interaction and revising failed artifacts.\
   [Paper](https://arxiv.org/abs/2610.16776) · [Repository](https://github.com/Tencent/Game-Creation-Agents)
 
+- **[2026-10-11] Inverse Garment Design with Visual Agents** — `Construction` · **DressAgent**\
+  Recovers layered sewing-pattern programs from an image, then alternates pattern edits, cloth simulation, and visual or geometric critique while retaining checkpoints for rollback.\
+  [Paper](https://arxiv.org/abs/2610.15582) · [Project](https://nxjiang-jnx.github.io/dress-agent)\
+  *Scope and release note: A supplied Warp-based cloth solver executes stitching, draping, and layer contacts. The project provides demonstrations; no method implementation destination was verified.*
+
 - **[2026-10-09] VETR: Execution-Grounded Self-Improving Agent for Symbolic Graphics Reasoning** — `Construction`  
   Refines Blender scene-editing programs using captured writes, state, and resource bindings, checking realized changes and preservation of captured properties before visual verification; it does not learn physical transition dynamics.  
   [Paper](https://arxiv.org/abs/2610.13098)
@@ -809,6 +824,11 @@ These papers construct executable environments; their goals differ from identify
 - **[2026-10-08] USDCraft: Geometrically Grounded Programmatic Modeling of Articulated 3D Assets for Simulation** — `Construction`  
   Writes and revises executable asset programs from partial geometric evidence, producing articulated USD assets with explicit physical properties for simulation.  
   [Paper](https://arxiv.org/abs/2610.11322) · [Project](https://xingyoujun.github.io/usdcraft/)
+
+- **[2026-10-08] GATOR: Generative and Agentic 3D Object Reconstruction From Casual Images** — `Construction`\
+  Generates scene-aligned object assets from casual images, revises their geometry and textures with an agentic edit-render loop, and evaluates reconstructed scene objects through rigid-body settling.\
+  [Paper](https://arxiv.org/abs/2610.11215) · [Organization project page](https://research.nvidia.com/labs/lpr/gator/)\
+  *Scope and release note: Included for its explicit PyBullet stability experiment, beyond static reconstruction. Masses, collision approximations, and physics settings are supplied; code is marked coming soon.*
 
 - **[2026-10-07] LLM-Assisted Generation of Transparent, Open-Source Multiphysics Models of Electrochemical Devices** — `Construction`\
   Turns researcher-specified transport, reaction, and charge-balance equations into staged Julia solvers for an electrochemical reactor, using physical checks and reference-model comparisons to audit generated implementations.\
@@ -861,6 +881,11 @@ These papers construct executable environments; their goals differ from identify
   Expands text into entity contracts, scene relations, and causal event requirements, then constructs and simulates the world while geometry and state checks guide specification repair and re-execution.\
   [Paper](https://arxiv.org/abs/2609.33208)
 
+- **[2026-09-22] Agent-E2MD: Autonomous Translation of Interatomic Potential Equations into Physically Validated Pair Styles for Molecular Dynamics in LAMMPS** — `Construction`\
+  Translates supplied interatomic potential equations into LAMMPS force kernels, repairs compilation and execution errors, and checks energies, forces, material properties, and molecular-dynamics rollouts against references.\
+  [Paper](https://arxiv.org/abs/2609.26657)\
+  *Scope and release note: This implements specified physical mechanisms under a supplied simulation engine rather than discovering new laws. The paper-linked repository returned HTTP 404 on November 30, 2026; no available implementation destination was verified.*
+
 - **[2026-09-21] Fysiverse-3D-SimReady Technical Report: Agentic Physical Simulation for Pragmatic 3D World Reconstruction** — `Construction`\
   Aligns image-generated objects with gravity and the source camera, repairs contact geometry, and turns scene-specific goals into validated physical parameters and initial conditions for simulated rollouts.\
   [Paper](https://arxiv.org/abs/2609.31715) · [Project](https://fysics-ai.github.io/Fysiverse-3D-project-page/) · [Repository](https://github.com/Fysics-AI/Fysiverse-3D-SimReady)\
@@ -879,6 +904,11 @@ These papers construct executable environments; their goals differ from identify
   Grounds persistent object-part identities in a Gaussian scene, assigns material profiles and bounded actions, and compiles them into shared-domain MPM simulations screened through execution records.\
   [Paper](https://arxiv.org/abs/2609.07174)\
   *Scope and release note: Geometry, run settings, and constitutive solver families are supplied; this constructs executable physical configurations rather than discovering new laws. No official implementation destination was verified.*
+
+- **[2026-09-04] SceneMosaic: Efficient and Diverse Simulation-Ready Scene Generation via Hybrid Agentic Layout Evolution** — `Construction`\
+  Reconstructs object-centric scene layouts, groups objects by support relations, and uses local agent edits plus collision and gravity simulation to produce and combine stable layout variants.\
+  [Paper](https://arxiv.org/abs/2609.05594) · [Project](https://rxjfighting.github.io/SceneMosaic/) · [Repository](https://github.com/rxjfighting/SceneMosaic)\
+  *Scope and release note: Supplied rigid-body dynamics validate arrangements; this does not learn transition laws. Reconstruction, evolution, and SAPIEN simulation source are available, requiring external models, model-service access, and a compatible GPU environment.*
 
 - **[2026-08-25] NeoWorld-Pro: Programming Interactive Scenes from Monocular Images for Embodied Simulation** — `Construction`\
   Translates a monocular image into object and scene programs with geometry, articulation, and physical properties, refining them through object-level and assembled-scene simulation feedback.\
@@ -976,6 +1006,11 @@ These papers construct executable environments; their goals differ from identify
 - **[2026-02-12] Code2Worlds: Empowering Coding LLMs for 4D World Generation** — `Construction`  
   Generates simulation code with separate object and environment construction, then refines dynamics through physics-aware visual feedback; includes Code4D evaluation.  
   [Paper](https://arxiv.org/abs/2602.11757) · [Project](https://aigeeksgroup.github.io/Code2Worlds/) · [Repository](https://github.com/AIGeeksGroup/Code2Worlds)
+
+- **[2026-02-02] Learn2Fold: Structured Origami Generation with World Model Planning** — `Construction`\
+  Constructs origami folding programs over explicit crease graphs, filters proposed folds through a deterministic constraint simulator, and ranks valid candidates with a learned graph-state rollout model.\
+  [Paper](https://arxiv.org/abs/2603.29585)\
+  *Scope and release note: The verifier is supplied and the lookahead dynamics are neural; inclusion concerns procedural folding construction. No official implementation destination was verified. February 2 is the reported v1 date despite the March identifier.*
 
 - **[2026-01-14] World Craft: Agentic Framework to Create Visualizable Worlds via Text** — `Construction`\
   Generates structured layouts, assets, and interaction properties from narrative requests, repairs spatial constraints, and assembles navigable Godot scenes through a supplied world scaffold.\
@@ -1183,6 +1218,11 @@ These works are included for their explicit transition representations and verif
   Repairs PDDL action schemas from execution failures while separately accumulating temporal-logic constraints from hazards, enforcing both during symbolic search and distinguishing model-relative infeasibility from constraint-induced refusal.\
   [Paper](https://arxiv.org/abs/2605.09387)
 
+- **[2026-04-29] AGEL-Comp: A Neuro-Symbolic Framework for Compositional Generalization in Interactive Agents** — `Related`\
+  Maintains action-outcome knowledge as Horn clauses in a causal program graph, proposes new rules from contrasting experiences, and checks language-model subgoals through neural theorem proving before execution.\
+  [Paper](https://arxiv.org/abs/2604.26522) · [Partial implementation](https://github.com/Place-Beyond-Bytes/AGEL-Comp)\
+  *Scope and release note: The paper studies a supplied game and symbolic vocabulary. Unity source is available, but the inspected grounding uses hand-coded templates and proof expansion remains skeletal; the release does not establish the complete described induction-and-proving method.*
+
 - **[2026-04-09] RAMP: Hybrid DRL for Online Learning of Numeric Action Models** — `Related`\
   Alternates reinforcement-learning exploration with planning over learned numeric action schemas, refitting preconditions and effects from accumulated trajectories; Numeric PDDLGym executes supplied domains through a Gym interface.\
   [Paper](https://arxiv.org/abs/2604.08685) · [Environment code](https://github.com/SPL-BGU/NumericPDDLGym)\
@@ -1205,6 +1245,11 @@ These works are included for their explicit transition representations and verif
 - **[2025-04-22] WALL-E 2.0: World Alignment by NeuroSymbolic Learning improves World Model-based LLM Agents** — `Related`  
   Extracts symbolic environment knowledge from exploration and encodes it as executable rules to align an LLM world model for model-predictive control.  
   [Paper](https://arxiv.org/abs/2504.15785) · [Repository](https://github.com/elated-sawyer/WALL-E)
+
+- **[2025-02-18] Integrating Reinforcement Learning, Action Model Learning, and Numeric Planning for Tackling Complex Tasks** — `Related`\
+  Learns numeric PDDL preconditions and effects from Minecraft trajectories, plans with the recovered model, and couples online model learning with reinforcement learning and model-based trajectory shortening.\
+  [Paper](https://arxiv.org/abs/2502.13006) · [Repository](https://github.com/SPL-BGU/PolyPlan)\
+  *Scope and release note: Uses supplied symbolic state/action mappings. Experiment source is available with external Polycraft, Numeric-SAM, and planner dependencies; this earlier Minecraft study is distinct from the separately listed 2026 RAMP paper.*
 
 - **[2025-02-07] Generating Symbolic World Models via Test-time Scaling of Large Language Models** — `Related`  
   Combines candidate sampling with iterative refinement to generate PDDL domains usable by classical planners.  
@@ -1233,6 +1278,11 @@ These works are included for their explicit transition representations and verif
   Eliminates incompatible action preconditions and conditional-effect hypotheses from observed transitions, then constructs conservative PDDL operators whose plans respect the unknown model under stated assumptions.\
   [Paper](https://arxiv.org/abs/2403.15251)\
   *Scope and release note: Safety is conditional on the paper’s representational and observation assumptions; it is not a general guarantee for learned environments. No official method implementation destination was verified.*
+
+- **[2024-02-16] On Automating Video Game Regression Testing by Planning and Learning** — `Related`\
+  Learns and incrementally corrects PDDL gameplay models from instrumented state-change logs, then generates goal-directed regression tests and checks them against the implemented game.\
+  [Paper](https://arxiv.org/abs/2402.12393)\
+  *Scope and release note: Developers and a planning expert supply predicates, logging, and model corrections. The paper demonstrates a Unity RPG workflow; no official implementation destination was verified.*
 
 - **[2023-12-17] Learning Safe Numeric Planning Action Models** — `Related` · **N-SAM / N-SAM\***\
   Constructs numeric action preconditions from observed-state convex hulls, estimates numeric effects by regression, and translates the learned constraints and updates into executable planning domains.\

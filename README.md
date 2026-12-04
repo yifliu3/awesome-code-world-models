@@ -13,9 +13,9 @@
 
 </div>
 
-**428 papers** and **14 project releases**.
+**447 papers** and **14 project releases**.
 
-**Last literature search: December 3, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
+**Last literature search: December 4, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
 
 ## Contents
 
@@ -123,6 +123,16 @@ Official projects connected to code-defined worlds, including projects without a
 **Streaming Code World Model** extends CWM with causal proxy-conditioned chunk generation and few-step distillation. It is tracked as a separate author-maintained extension, not as the original CWM paper's official repository.
 
 ## Code-driven world evolution and physical reasoning
+
+- **[2026-12-02] Agentic program search for primordial black hole models in single-field inflation** — `Core`\
+  Searches executable inflationary-potential functions with persistent coding agents, using numerical background and perturbation solvers to revise candidates against cosmological constraints.\
+  [Paper](https://arxiv.org/abs/2612.03968) · [Framework repository](https://github.com/pengzy-cosmo/AgenticEvolve)\
+  *Scope and release note: Agents propose the potential and initial conditions while supplied equations and solvers compute their consequences. The linked framework is available, but its inspected examples do not include the paper-specific black-hole search task.*
+
+- **[2026-12-02] Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics** — `Core` · **PhysVideo**\
+  Builds declarative rigid-body scenes, compares requested physics with simulated trajectories and measurements of generated video, and uses the discrepancies to repair the program or rerender it.\
+  [Paper](https://arxiv.org/abs/2612.03471)\
+  *Scope and release note: PyBullet supplies the dynamics; the measurement protocol targets controlled, measurable events rather than arbitrary physical video. No official implementation destination was verified.*
 
 - **[2026-12-01] DominoPlanner: Making Physical Dynamics Programmable in Video Generation** — `Core`\
   Composes solver and scene-program tools into executable physical event plans, verifies their outcomes, and routes the resulting controls to a frozen video generator.\
@@ -299,6 +309,11 @@ Official projects connected to code-defined worlds, including projects without a
   [Paper](https://arxiv.org/abs/2607.13608) · [Repository](https://github.com/kronga/MEDA)\
   *Scope and release note: The released search grammar is polynomial; matching trajectories can retain incorrect mechanisms. Search, reporting, and interface source are available and require external agent access.*
 
+- **[2026-07-12] LLM-PDESR: Robust PDE Discovery via Subdomain Weighted Residuals and LLM-Guided Symbolic Hypothesis Generation** — `Core`\
+  Proposes PDE right-hand sides as Python syntax trees, fits their coefficients through smoothed subdomain residuals, and feeds accuracy and complexity back into symbolic search.\
+  [Paper](https://arxiv.org/abs/2607.10546)\
+  *Scope and release note: Evaluation emphasizes equation recovery and residual fit; atmospheric transfer refits coefficients in each regime rather than demonstrating unchanged-parameter rollout. No official implementation destination was verified.*
+
 - **[2026-07-07] World-Time Compute with Verified Code World Models** — `Core`  
   Uses verified executable worlds over symbolic states to generate exactly labeled trajectories for model training and studies the limits of cross-world transfer.  
   [Paper](https://arxiv.org/abs/2609.09163) · [Repository](https://github.com/quome-cloud/openworld)  
@@ -312,6 +327,16 @@ Official projects connected to code-defined worlds, including projects without a
 - **[2026-06-23] LLM-ACES: Closed-Loop Discovery of Dynamical Systems with LLM-Guided Adaptive Search** — `Core`\
   Uses language-model operator priors to guide symbolic regression of executable ODEs, then selects new initial conditions through disagreement between candidate rollouts and queries a supplied trajectory oracle.\
   [Paper](https://arxiv.org/abs/2606.25039) · [Repository](https://github.com/scientific-discovery/LLM-ACES)
+
+- **[2026-05-10] AutoSINDy: Discovery of Nonlinear Dynamics with Automated Library Construction** — `Core`\
+  Mines symbolic expressions to construct a compact candidate library, fits sparse ODEs with weak-form regression, and integrates the recovered equations to evaluate unseen trajectories.\
+  [Paper](https://arxiv.org/abs/2605.09696) · [Repository](https://github.com/mabasiri95/AutoSINDy)\
+  *Scope and release note: Equation-search and evaluation source are available, with Python and Julia dependencies. October 30, 2026 is a revision; the first submission was May 10.*
+
+- **[2026-05-08] Discovering Ordinary Differential Equations with LLM-Based Qualitative and Quantitative Evaluation** — `Core` · **DoLQ**\
+  Generates executable ODE terms, optimizes their coefficients, and combines numerical ablations with language-based physical assessment to retain or revise candidate mechanisms.\
+  [Paper](https://arxiv.org/abs/2605.07323) · [Repository](https://github.com/Bon99yun/DoLQ)\
+  *Scope and release note: Search, optimization, and benchmark source are available and require external model access. Extended-horizon tests retain observed initial conditions; July 15, 2026 is a revision.*
 
 - **[2026-05-07] AI CFD Scientist: Toward Open-Ended Computational Fluid Dynamics Discovery with Physics-Aware AI Agents** — `Core`\
   Proposes and revises executable fluid-model mechanisms through case-local C++ libraries and runtime equation corrections, then compares solver outputs and flow-field diagnostics against reference behavior.\
@@ -528,6 +553,11 @@ Official projects connected to code-defined worlds, including projects without a
 
 ## GUI world models
 
+- **[2026-12-02] CUAnything: Turning Programmatic Workflows into Computer-Use Environments** — `GUI`\
+  Compiles workflow state schemas and operation metadata into reusable graphical workbenches whose actions invoke source backends and whose outcomes are checked by the original task graders.\
+  [Paper](https://arxiv.org/abs/2612.02927)\
+  *Scope and release note: Backend transitions are supplied rather than learned, and source-task fidelity does not imply a faithful replica of a real application. No official implementation destination was verified.*
+
 - **[2026-11-30] EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training** — `GUI`\
   Synthesizes stateful tool environments and task verifiers from diagnosed agent failures, then uses training and evaluation feedback to revise the environments across rounds.\
   [Paper](https://arxiv.org/abs/2611.41901) · [Project](https://microsoft.github.io/EnvOpt/) · [Repository](https://github.com/microsoft/EnvOpt)\
@@ -659,6 +689,51 @@ Official projects connected to code-defined worlds, including projects without a
 ## Executable scene and 4D world construction
 
 These papers construct executable environments; their goals differ from identifying unknown transition dynamics through interaction.
+
+- **[2026-12-02] EnterCity: Observation-Grounded Generation of Enterable Cities with Shared BIM Interfaces** — `Construction`\
+  Generates building-shell programs from aerial observations, aligns multi-floor interiors through shared geometric interfaces, and exports connected indoor-outdoor districts for navigation and physical simulation.\
+  [Paper](https://arxiv.org/abs/2612.02984)\
+  *Scope and release note: Simulator adapters supply collision and sensing semantics; hidden interiors are constrained completions rather than recovered ground truth. Code and assets are announced, without a verified release destination.*
+
+- **[2026-12-02] Articulating Static Splats: Skill-Evolving Agents for Parameterized 3DGS via Replay-based Policy Improvement** — `Construction` · **ARISE-GS**\
+  Assigns static Gaussian primitives to parts and joint-driven motions, revises the articulation through structural execution feedback, and learns which reusable repair skills to apply.\
+  [Paper](https://arxiv.org/abs/2612.03233) · [Project](https://engineeringai-lab.github.io/arise-gs/) · [Repository](https://github.com/EngineeringAI-LAB/arise-gs)\
+  *Scope and release note: The representation executes rigid-part kinematics rather than contact dynamics. Inference source, a fixed skill library, and example objects are available; the full skill-evolution training pipeline was not established.*
+
+- **[2026-12-02] USDCraft v2: Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation** — `Construction`\
+  Writes object programs with rigid, rod, shell, and volume parts, compiles their couplings and solver settings, and uses simulated action failures to improve shared construction rules and checks.\
+  [Paper](https://arxiv.org/abs/2612.03411) · [Project](https://nvlabs.github.io/USDCraft/v2/) · [Repository](https://github.com/NVlabs/USDCraft)\
+  *Scope and release note: Construction, validation, and action-test source are available; autonomous self-improvement remains on the repository roadmap. This is a separate paper from the October USDCraft entry, not its arXiv revision.*
+
+- **[2026-12-02] EPGS-World: Contactable Physical Gaussian Worlds for Real-Time Simulation of Robot Interaction with Elastoplastic Environments** — `Construction`\
+  Turns reconstructed Gaussian terrain into an elastoplastic simulator whose evolving primitives share contact and rendering geometry, with local refinement and a moving simulation window around the robot.\
+  [Paper](https://arxiv.org/abs/2612.03496)\
+  *Scope and release note: A supplied constitutive law and solver advance the reconstructed world; this is not agent-synthesized dynamics. No official implementation destination was verified.*
+
+- **[2026-12-02] Inverse VFX: Recovering Executable Effect Trees from Text and Video** — `Construction`\
+  Infers typed effect trees containing spawn rules, motion, timing, and appearance, then compiles them into editable native effects through deterministic game-engine executors.\
+  [Paper](https://arxiv.org/abs/2612.03822) · [Framework repository](https://github.com/OpenDCAI/GameFactory-3A)\
+  *Scope and release note: Included for executable temporal effects, not learned physical laws. The linked framework exposes VFX adapters; the paper-specific tree-training pipeline and VFX-Bench release were not established.*
+
+- **[2026-12-02] PhysVerse: Deformable Simulation-Ready 4D World Modeling from Monocular Videos** — `Construction`\
+  Reconstructs dynamic Gaussian geometry and material maps from monocular video, maps them onto particles for deformable simulation, and also uses the maps to condition future video generation.\
+  [Paper](https://arxiv.org/abs/2612.04049)\
+  *Scope and release note: MPM supplies the physical evolution; material supervision uses category-level reference properties. The paper-linked anonymous demo returned HTTP 403, so only the paper is linked.*
+
+- **[2026-12-02] SimSure: Towards Behavior Guarantees for Interactive 3D Assets** — `Construction`\
+  Tests rigid and articulated assets against behavioral specifications, repairs colliders, joints, poses, and physical parameters, and records interaction profiles for simulation and task generation.\
+  [Paper](https://arxiv.org/abs/2612.04156) · [Project](https://sjauhri.github.io/simsure/) · [Repository](https://github.com/sjauhri/simsure)\
+  *Scope and release note: Verification and refinement source are available. Grasp-test reproduction, robot task generation, and image-to-3D code are not included; passing bounded simulator tests is not a general behavior guarantee.*
+
+- **[2026-12-02] Rehearse Before You Act: Closed-Loop Scene Reconstruction for Robotic Manipulation** — `Construction` · **StageCraft**\
+  Reconstructs an articulated scene from robot observations, rehearses candidate motions in a resettable sandbox, and revises the scene or action using rehearsal and subsequent execution feedback.\
+  [Paper](https://arxiv.org/abs/2612.04330) · [Project](https://colalab.net/projects/stagecraft/) · [Repository](https://github.com/yy-yi/StageCraft)\
+  *Scope and release note: Source and task configurations are available; full episodes require external RoboDojo, Isaac, perception, and model-service dependencies. The reported evaluation uses simulated source robots, not a physical-safety certification.*
+
+- **[2026-12-01] Loop2Scenic: A Self-Refining Agentic Framework with Closed-Loop Visual Feedback for Multimodal Safety-Critical Driving Scenario Generation** — `Construction`\
+  Retrieves and revises Scenic scenario programs from text or visual requests, executes them in CARLA, and uses rendered views and actor trajectories to guide targeted repairs.\
+  [Paper](https://arxiv.org/abs/2612.02878) · [Project](https://tum-avs.github.io/Loop2Scenic/)\
+  *Scope and release note: CARLA supplies physical dynamics while generated programs configure actors and behavior. The project provides demonstrations and marks code coming soon; arXiv v1 is December 1.*
 
 - **[2026-12-01] ARGO: Agentic Reconstruction of Physics-Grounded Growing Orchards from Videos** — `Construction`\
   Reconstructs orchard trees as procedural organ hierarchies, compiles them into articulated physics assets, and evolves the same structure with explicit seasonal growth rules.\
@@ -1469,6 +1544,11 @@ These works are included for their explicit transition representations and verif
   [Paper](https://arxiv.org/abs/2501.00296)\
   *Scope and release note: Low-level skills and initial goal predicates are supplied; visual predicate classifiers remain neural. December 31, 2024 is the explicit v1 date despite the January identifier; no official implementation destination was verified.*
 
+- **[2024-11-29] PDDLFuse: A Tool for Generating Diverse Planning Domains** — `Related`\
+  Fuses PDDL domains and randomizes action preconditions and effects, then executes sampled action sequences to construct reachable goals for evaluating planners on new symbolic transition systems.\
+  [Paper](https://arxiv.org/abs/2411.19886)\
+  *Scope and release note: This constructs formal domains from supplied ones rather than learning real-world dynamics; generated rules need not preserve physical meaning. No official implementation destination was verified.*
+
 - **[2024-10-30] VisualPredicator: Learning Abstract World Models with Neuro-Symbolic Predicates for Robot Planning** — `Related`\
   Invents Python predicates that combine visual queries with logical computation, learns action preconditions and effects from successful and failed interactions, and uses the resulting abstract transition model for robot planning with supplied motor skills.\
   [Paper](https://arxiv.org/abs/2410.23156) · [Repository](https://github.com/BasisResearch/predicators)
@@ -1556,6 +1636,11 @@ These works are included for their explicit transition representations and verif
   *Scope and release note: The PDDL variant enumerates observed transitions rather than learning generalized action rules; the neural variant uses an implicit successor model. The reported v1 is April 29, 2017, despite the May identifier.*
 
 ## Benchmarks and evaluation
+
+- **[2026-12-02] Measuring Agentic Physical Reasoning** — `Benchmark` · **APRO**\
+  Separates physical-property inference, prediction from prior trials, and active experimentation in supplied simulators, using hidden physical state and task outcomes to evaluate agent reasoning.\
+  [Paper](https://arxiv.org/abs/2612.03204) · [Project](https://kyunnilee.github.io/blog/2026/apro/) · [Repository](https://github.com/Kyunnilee/apro)\
+  *Scope and release note: The benchmark supplies executable worlds rather than learning them. Evaluation and interaction source are available; data, simulator runtimes, and model services are separate dependencies.*
 
 - **[2026-12-01] PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization** — `Benchmark`\
   Evaluates executable Blender previsualizations at three levels of detail, separately measuring proxy correctness, downstream rendering fidelity, and fulfillment of the final video task.\
@@ -1974,6 +2059,16 @@ These works are included for their explicit transition representations and verif
 Also see **CWMB** in the GIF-MCTS paper, **CombatStateBench** in Programmable World Model, and **Code4D** in Code2Worlds. These are not counted as additional papers.
 
 ## Adjacent renderers, perspectives, and data engines
+
+- **[2026-12-02] UnboundRun: Real-Time Endless Parkour Worlds with 3D Visibility-Guided Memory** — `Perspective`\
+  Extends a procedural parkour course through validated agent plans and renders its engine-controlled motion with a causal video model whose appearance memory is selected by surface visibility.\
+  [Paper](https://arxiv.org/abs/2612.02942) · [Project](https://yeyinglab.github.io/UnboundRun/) · [Repository](https://github.com/YeyingLab/UnboundRun)\
+  *Scope and release note: The engine owns gameplay and world state. Inference, browser, training, and data-preparation source are available; neural rendering requires separate weights and GPU resources.*
+
+- **[2026-12-02] DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory** — `Perspective`\
+  Reconstructs editable Python blocks worlds with persistent object identities and trajectories, then conditions driving-video generation on their projections and retrieves appearance memory per instance.\
+  [Paper](https://arxiv.org/abs/2612.04169) · [Project](https://minseop-kwak.github.io/DriveBlox/) · [Announcement repository](https://github.com/minseop-kwak/DriveBlox)\
+  *Scope and release note: The program specifies scene geometry and motion rather than discovering traffic dynamics. The repository contains documentation and visual assets; implementation and checkpoints remain pending.*
 
 - **[2026-12-01] Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond** — `Perspective`\
   Surveys video models as renderers of externally specified content, separating fixed and streamed proxies and examining state ownership, conditioning interfaces, and adherence evaluation.\

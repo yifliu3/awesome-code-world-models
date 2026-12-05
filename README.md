@@ -13,9 +13,9 @@
 
 </div>
 
-**447 papers** and **14 project releases**.
+**459 papers** and **14 project releases**.
 
-**Last literature search: December 4, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
+**Last literature search: December 5, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
 
 ## Contents
 
@@ -141,8 +141,8 @@ Official projects connected to code-defined worlds, including projects without a
 
 - **[2026-12-01] FastCWM: Streaming Code World Models That Learn from Their Own Renders** — `Core`\
   Executes compact state-transition patches over persistent 3D proxies in sync with a streaming renderer, using cached states and rendered-feedback checks to train the code policy.\
-  [Paper](https://arxiv.org/abs/2612.01144)\
-  *Scope and release note: The runtime supplies rigid-body and articulated constraints; retrospective edits can require prefix recomputation. Code and weights are announced for future release; no official implementation destination was verified.*
+  [Paper](https://arxiv.org/abs/2612.01144) · [Project](https://alexander-wu.github.io/FastCWM/) · [Announcement repository](https://github.com/Alexander-wu/FastCWM)\
+  *Scope and release note: The runtime supplies rigid-body and articulated constraints; retrospective edits can require prefix recomputation. The author-linked project and its repository provide demonstrations and site assets; model weights and implementation remain marked coming soon.*
 
 - **[2026-11-30] StateStream: Agentic World-State Reasoning and Control for Interactive Long Video Generation** — `Core`\
   Compiles persistent Python object-state updates into entity-specific conditioning and memory operations, then checks generated frames before advancing plans or committing visual memories.\
@@ -427,6 +427,11 @@ Official projects connected to code-defined worlds, including projects without a
   Builds executable game hypotheses from interaction, checks them against recorded transitions, and uses model-based search with conditional prediction checks during action execution.  
   [Paper](https://arxiv.org/abs/2610.00834) · [Project](https://kepler-harness.vercel.app/) · [Repository](https://github.com/Cveinnt/kepler)
 
+- **[2026-09-30] Schema: Discovering Unknown Environments via Agentic Program Induction** — `Core`\
+  Induces reusable environment programs from interaction, checks their predictions against recorded transitions, searches inside them, and interrupts plan execution when observations contradict the model.\
+  [Paper](https://arxiv.org/abs/2609.39140) · [Project](https://guanning03.github.io/schema-webpage/) · [Repository](https://github.com/guanning03/Schema)\
+  *Scope and release note: Harness source and public ARC-AGI-3 games are available. Coding-model access and some benchmark services or engines remain external; matching observed history does not certify unseen transitions.*
+
 - **[2026-09-28] EMPIRIC: Experiment-Driven Learning of Residual World Models for Robot Planning** — `Core`  
   Extends a physics engine with synthesized Python programs for missing mechanisms, using Bayesian parameter and state inference, informative experiments, and failure-driven revision for robot planning.  
   [Paper](https://arxiv.org/abs/2609.35047) · [Project](https://basisresearch.github.io/empiric) · [Repository](https://github.com/BasisResearch/empiric)
@@ -492,6 +497,11 @@ Official projects connected to code-defined worlds, including projects without a
 - **[2026-01-30] Agentic Framework for Epidemiological Modeling** — `Core` · **EpiAgent**\
   Synthesizes compartmental flow graphs from scenario descriptions, compiles verified graphs into differentiable simulator code, and revises structure and parameters through execution checks and trajectory calibration.\
   [Paper](https://arxiv.org/abs/2602.00299)
+
+- **[2026-01-26] CASSANDRA: Programmatic and Probabilistic Learning and Inference for Stochastic World Modeling** — `Core`\
+  Learns executable action, precondition, and background-update functions alongside a probabilistic dependency model, refining both from observations for planning in stochastic business simulators.\
+  [Paper](https://arxiv.org/abs/2601.18620)\
+  *Scope and release note: Code handles deterministic state changes; the graphical model handles stochastic variables. No official implementation destination was verified.*
 
 - **[2025-12-26] Agent2World: Learning to Generate Symbolic World Models via Adaptive Multi-Agent Feedback** — `Core`\
   Generates PDDL domains and executable simulators through specification research, model development, and adaptive execution tests, then uses the repair trajectories to train world-model generators.\
@@ -633,6 +643,11 @@ Official projects connected to code-defined worlds, including projects without a
   [Paper](https://arxiv.org/abs/2605.18703) · [Repository](https://github.com/LARK-AI-Lab/EnvFactory)\
   *Scope and release note: Generation, validation, and trajectory source are available; these are tool-interface service environments, not rendered next-screen predictions.*
 
+- **[2026-05-11] How Mobile World Model Guides GUI Agents?** — `GUI`\
+  Compares textual, image, and renderable-HTML predictions of post-action mobile screens, studying how prediction format and its use during training or inference affect GUI agents.\
+  [Paper](https://arxiv.org/abs/2605.10347) · [Resources](https://huggingface.co/collections/xwk123/mobileworldmodel) · [Dataset](https://huggingface.co/datasets/xwk123/Mobile-GUI-Worldmodel-SFT)\
+  *Scope and release note: Predicts next-screen observations rather than reconstructing an app backend. Author-linked model cards and dataset documentation are available; complete deployment was not reproduced.*
+
 - **[2026-05-07] Weblica: Scalable and Reproducible Training Environments for Visual Web Agents** — `GUI`\
   Builds repeatable browser environments through recorded HTTP responses and separately synthesizes self-contained websites whose JavaScript maintains task state, using replay and visual checks to filter training tasks.\
   [Paper](https://arxiv.org/abs/2605.06761)\
@@ -689,6 +704,21 @@ Official projects connected to code-defined worlds, including projects without a
 ## Executable scene and 4D world construction
 
 These papers construct executable environments; their goals differ from identifying unknown transition dynamics through interaction.
+
+- **[2026-12-03] PlanSimArt: Image-Grounded Structural Planning with a Multimodal Large Language Model for Simulation-Ready Articulated Asset Generation** — `Construction`\
+  Infers part layouts, joints, and physical attributes from an image, then decodes geometry and assembles articulated assets for execution in URDF- and MJCF-compatible simulators.\
+  [Paper](https://arxiv.org/abs/2612.06124)\
+  *Scope and release note: Generates simulator inputs under supplied kinematics and physics; it does not discover new transition laws. No official implementation destination was verified.*
+
+- **[2026-12-03] EditableWorlds: Editing Infinite Diffusion Worlds Without Retraining** — `Construction`\
+  Maintains replayable terrain edits over a seeded diffusion world and translates the resulting height and biome fields into Minecraft chunks, preserving player-built blocks during local updates.\
+  [Paper](https://arxiv.org/abs/2612.05581)\
+  *Scope and release note: Included for the explicit game-engine integration and embodied-agent experiments. Minecraft supplies interaction rules; the method edits terrain rather than learning dynamics. No official implementation destination was verified.*
+
+- **[2026-12-03] SimWorld as Policy: Reconstructed Worlds for Execution-Time Action Evaluation** — `Construction`\
+  Reconstructs collision geometry from RGB-D observations, tests nearby policy actions in parallel physical rollouts, and refreshes the scene after executing a short action prefix.\
+  [Paper](https://arxiv.org/abs/2612.04911)\
+  *Scope and release note: Uses fixed mass and friction priors with supplied contact physics. Geometric selectors match physical selectors in one controlled stacking study. No official implementation destination was verified.*
 
 - **[2026-12-02] EnterCity: Observation-Grounded Generation of Enterable Cities with Shared BIM Interfaces** — `Construction`\
   Generates building-shell programs from aerial observations, aligns multi-floor interiors through shared geometric interfaces, and exports connected indoor-outdoor districts for navigation and physical simulation.\
@@ -1512,6 +1542,11 @@ These works are included for their explicit transition representations and verif
   [Paper](https://arxiv.org/abs/2604.08685) · [Environment code](https://github.com/SPL-BGU/NumericPDDLGym)\
   *Scope and release note: The evaluated learner assumes full, noise-free symbolic states and linear numeric constraints. The linked environment is not a verified release of the complete RAMP training pipeline.*
 
+- **[2026-02-11] Neuro-Symbolic Synergy for World Modeling** — `Related`\
+  Learns weighted Python rules that score candidate next states and rewards, alternating rule refinement with neural-model training on transitions the rules cover poorly.\
+  [Paper](https://arxiv.org/abs/2602.10480) · [Repository](https://github.com/tianyi-lab/NeSyS)\
+  *Scope and release note: Rules rerank neural candidates rather than supply a complete standalone transition simulator. Rule/evaluation source and saved logs are available; fresh neural inference needs external models. The repository title adds “Interactive,” but the arXiv title is retained.*
+
 - **[2026-01-12] Executable Ontologies in Game Development: From Algorithmic Control to Semantic World Modeling** — `Related`\
   Expresses survival-game state, action eligibility, and resource updates as declarative event-graph rules, with an interpreter propagating changes and triggering reactions when their conditions become true.\
   [Paper](https://arxiv.org/abs/2601.07964)\
@@ -1583,6 +1618,11 @@ These works are included for their explicit transition representations and verif
   [Paper](https://arxiv.org/abs/2306.12672) · [Example-code repository](https://github.com/gabegrand/world-models)\
   *Release note: The repository archives manually run examples and prompts, not a complete automated world-modeling system.*
 
+- **[2023-05-24] Leveraging Pre-trained Large Language Models to Construct and Utilize World Models for Model-based Task Planning** — `Related`\
+  Constructs PDDL action models from language, revises them using syntax checks and human feedback, and delegates task planning to an external symbolic planner.\
+  [Paper](https://arxiv.org/abs/2305.14909) · [Project](https://guansuns.github.io/pages/llm-dm) · [Repository](https://github.com/GuanSuns/LLMs-Domain-Models)\
+  *Scope and release note: Construction and correction source, example domains, and tasks are available. The household state-to-PDDL-problem conversion script is omitted; model services and planning dependencies are separate.*
+
 - **[2023-01-16] Neuro-Symbolic World Models for Adapting to Open World Novelty** — `Related` · **WorldCloner**\
   Learns condition–effect rules over observed state features, revises their applicability regions when environment mechanics change, and simulates transitions through the updated rules to adapt a neural policy with fewer real interactions.\
   [Paper](https://arxiv.org/abs/2301.06294)
@@ -1641,6 +1681,11 @@ These works are included for their explicit transition representations and verif
   Separates physical-property inference, prediction from prior trials, and active experimentation in supplied simulators, using hidden physical state and task outcomes to evaluate agent reasoning.\
   [Paper](https://arxiv.org/abs/2612.03204) · [Project](https://kyunnilee.github.io/blog/2026/apro/) · [Repository](https://github.com/Kyunnilee/apro)\
   *Scope and release note: The benchmark supplies executable worlds rather than learning them. Evaluation and interaction source are available; data, simulator runtimes, and model services are separate dependencies.*
+
+- **[2026-12-02] ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments** — `Benchmark`\
+  Evaluates agents in simulated companies with persistent enterprise records, scripted colleagues, timed events, and executable checks on intermediate states, obligations, and prohibited changes.\
+  [Paper](https://arxiv.org/abs/2612.04464)\
+  *Scope and release note: Supplies the stateful worlds and response rules rather than learning them. No official benchmark implementation destination was verified.*
 
 - **[2026-12-01] PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization** — `Benchmark`\
   Evaluates executable Blender previsualizations at three levels of detail, separately measuring proxy correctness, downstream rendering fidelity, and fulfillment of the final video task.\
@@ -1922,6 +1967,11 @@ These works are included for their explicit transition representations and verif
   Evaluates coding agents that reconstruct executable environments and robot behavior from embodied videos, separating geometric fidelity, dynamic fidelity, and functional correctness across 222 instances from 189 videos.  
   [Paper](https://arxiv.org/abs/2610.04432) · [Project](https://aetherlabsai.github.io/Video2World) · [Repository](https://github.com/AetherLabsAI/Video2World)
 
+- **[2026-10-03] Spec2Game: Can LLMs Generate Complete Playable Games from Detailed Specifications?** — `Benchmark`\
+  Tests generated Pygame worlds against detailed specifications and controlled rule variants, using execution, source, and visual evidence to assess mechanics, state evolution, and termination.\
+  [Paper](https://arxiv.org/abs/2610.04253) · [Repository](https://github.com/Aurora1094/Spec2Game-Bench)\
+  *Scope and release note: Task specifications, checkpoints, generation and evaluation source are available. Full evaluation needs external model providers; executing a game does not establish that it implements its rules correctly.*
+
 - **[2026-10-02] 4DCodeBench: Benchmarking Agents on Inverse Graphics of Dynamic Scenes** — `Benchmark`  
   Evaluates dynamic-scene reconstruction as executable graphics programs, checking rendered appearance, geometry, motion, and physical plausibility across real and synthetic videos; implementations can use analytic motion or simulation.  
   [Paper](https://arxiv.org/abs/2610.03715) · [Repository](https://github.com/4DCodeBench/4DCodeBench)
@@ -2059,6 +2109,11 @@ These works are included for their explicit transition representations and verif
 Also see **CWMB** in the GIF-MCTS paper, **CombatStateBench** in Programmable World Model, and **Code4D** in Code2Worlds. These are not counted as additional papers.
 
 ## Adjacent renderers, perspectives, and data engines
+
+- **[2026-12-03] InterPlay: Bridging Physical Simulation and Flexible Video Generation** — `Perspective`\
+  Builds and revises a structured physical scene, simulates selected objects with Genesis, and conditions video generation on their trajectories while allowing unsimulated elements to evolve freely.\
+  [Paper](https://arxiv.org/abs/2612.05419) · [Project](https://genintel.github.io/InterPlay/)\
+  *Scope and release note: Supplied solvers govern only the selected objects; the video model generates remaining motion and effects. The project provides demonstrations and marks code coming soon.*
 
 - **[2026-12-02] UnboundRun: Real-Time Endless Parkour Worlds with 3D Visibility-Guided Memory** — `Perspective`\
   Extends a procedural parkour course through validated agent plans and renders its engine-controlled motion with a causal video model whose appearance memory is selected by surface visibility.\
@@ -2218,6 +2273,11 @@ Also see **CWMB** in the GIF-MCTS paper, **CombatStateBench** in Programmable Wo
   Retrieves earlier video latents by camera pose and uses depth reprojection to guide attention when revisiting engine-defined scenes, improving rendering consistency while leaving world geometry and dynamics upstream.\
   [Paper](https://arxiv.org/abs/2607.21848) · [Project](https://wenchao-m.github.io/ClosetheLoop.github.io/)\
   *Release note: The project provides demonstrations, but its Code button has no implementation destination as of November 16, 2026.*
+
+- **[2026-07-15] From Pixels to States: Rethinking Interactive World Models as Game Engines** — `Perspective`\
+  Examines interactive world models through the action–state–observation loop of game engines and describes a gameplay data engine that aligns actions, engine-exported state, and video.\
+  [Paper](https://arxiv.org/abs/2607.14076)\
+  *Scope and release note: A perspective and data-engine paper, not a synthesized dynamics architecture. No official dataset or implementation destination was verified.*
 
 - **[2026-03-24] RealMaster: Lifting Rendered Scenes into Photorealistic Video** — `Perspective`\
   Builds paired engine-rendered and enhanced videos through keyframe editing and structural propagation, then trains an adapter to translate game-engine sequences while retaining their scene layout and motion.\

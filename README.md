@@ -13,9 +13,9 @@
 
 </div>
 
-**473 papers** and **14 project releases**.
+**483 papers** and **14 project releases**.
 
-**Last literature search: December 6, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
+**Last literature search: December 7, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
 
 ## Contents
 
@@ -123,6 +123,11 @@ Official projects connected to code-defined worlds, including projects without a
 **Streaming Code World Model** extends CWM with causal proxy-conditioned chunk generation and few-step distillation. It is tracked as a separate author-maintained extension, not as the original CWM paper's official repository.
 
 ## Code-driven world evolution and physical reasoning
+
+- **[2026-12-03] Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming** — `Core`\
+  Uses coding agents to create and revise persistent game rules during play, then renders engine-generated RGB proxies with a separate streaming video model.\
+  [Paper](https://arxiv.org/abs/2612.05429)\
+  *Scope and release note: Inclusion concerns Vidu S3-Game, not the family's avatar or general editing models. The paper announces code and weights for December 7, but its linked repository returned 404 and model page returned 401 during this check; a public runnable release was not verified.*
 
 - **[2026-12-02] Agentic program search for primordial black hole models in single-field inflation** — `Core`\
   Searches executable inflationary-potential functions with persistent coding agents, using numerical background and perturbation solvers to revise candidates against cosmological constraints.\
@@ -276,6 +281,11 @@ Official projects connected to code-defined worlds, including projects without a
   Proposes evaluable symbolic dynamics and uses deterministic identifiability diagnostics to separate inadequate search from insufficient experiments, guiding physical-mechanism discovery rather than constructing a general-purpose simulator.  
   [Paper](https://arxiv.org/abs/2610.11253) · [Repository](https://github.com/Suraskey/llm-idea)
 
+- **[2026-10-01] Oneira: From Open-Ended Generation to Open-World Interaction in Video World Models** — `Core`\
+  Maintains an extensible object-state table whose action outcomes execute as deterministic updates, then renders coarse geometric conditions for video generation across persistent interaction histories.\
+  [Paper](https://arxiv.org/abs/2610.01614) · [Project](https://madaoer.github.io/projects/oneira/) · [Repository](https://github.com/Madaoer/Oneira)\
+  *Scope and release note: The table records interaction outcomes while detailed motion remains video-generated. Training, inference, and condition-building source are available, but the coding-agent harness remains pending; external perception models, base weights, and GPU resources are required.*
+
 - **[2026-09-22] Code Plans, Diffusion Renders: Open-Ended Generative World Modeling** — `Core` · **CoDeR**  
   Coordinates five roles to turn high-level concepts into executable world rules and dynamics, with video models rendering observations of persistent, autonomously evolving multi-agent worlds.  
   [Paper](https://arxiv.org/abs/2609.26458) · [Project](https://becauseimbatman0.github.io/CoDeR)
@@ -379,6 +389,11 @@ Official projects connected to code-defined worlds, including projects without a
   Uses language-model proposals to revise symbolic ODE structures, fits coefficients through sparse regression, and numerically integrates candidates to guide equation search with trajectory error.\
   [Paper](https://arxiv.org/abs/2602.07360)\
   *Scope and release note: Candidate selection repeatedly uses the designated test interval; it is not an untouched final generalization test. No official implementation destination was verified.*
+
+- **[2025-12-29] Web World Models** — `Core`\
+  Separates code-defined state transitions and typed web interfaces from language-model-generated content, using browser applications to instantiate persistent games and exploratory worlds.\
+  [Paper](https://arxiv.org/abs/2512.23676) · [Project](https://princeton-ai2-lab.github.io/Web-World-Models/) · [Repository](https://github.com/Princeton-AI2-Lab/Web-World-Models)\
+  *Scope and release note: The rules are supplied web programs rather than learned physical laws. Example application source is available; AI Spire documents model-service configuration and a built-in fallback. November 9, 2026 is a revision, not the first submission.*
 
 - **[2025-05-17] MLLM-based Discovery of Intrinsic Coordinates and Governing Equations from High-Dimensional Data** — `Core` · **VER**\
   Uses a multimodal model to identify physical coordinates or latent dimension and propose symbolic function libraries, fits sparse dynamical equations, and integrates the discovered laws to extrapolate trajectories.\
@@ -1233,6 +1248,11 @@ These papers construct executable environments; their goals differ from identify
   Generates Python-embedded scene and asset programs with named part hierarchies, spatial constraints, and explicit joint axes and limits, repairing them through execution and exporting articulated models to URDF.\
   [Paper](https://arxiv.org/abs/2608.17975) · [Project](https://dylanwrh.github.io/aDSL/) · [Repository](https://github.com/sig-pku/aDSL)
 
+- **[2026-08-12] D3D-GEN: Robot-Aware Domain-Grounded Interactive 3D World Generation for Social Robotics** — `Construction`\
+  Generates domain-grounded floorplans, object placements, robot-operation regions, and scenario specifications for interactive worlds in Isaac Sim and Gazebo.\
+  [Paper](https://arxiv.org/abs/2608.11876)\
+  *Scope note: Builds simulator scenes and behavior context using supplied engines; it does not discover transition laws. No official implementation destination was verified on the inspected paper pages.*
+
 - **[2026-08-01] ParticleGen: A Multi-Agent System for Particle Effects Generation** — `Construction`\
   Synthesizes editable particle-emitter modules and parameters, compiles them into Unreal Niagara simulations, and uses rendered feedback with diagnostic rules to revise the procedural effects.\
   [Paper](https://arxiv.org/abs/2608.00629)\
@@ -1344,6 +1364,11 @@ These papers construct executable environments; their goals differ from identify
 - **[2024-10-03] Articulate-Anything: Automatic Modeling of Articulated Objects via a Vision-Language Foundation Model** — `Construction`\
   Generates compact Python programs for object-part placement and joint articulation, compiles them into URDF models, and revises the programs using rendered simulation feedback.\
   [Paper](https://arxiv.org/abs/2410.13882) · [Project](https://articulate-anything.github.io/) · [Repository](https://github.com/vlongle/articulate-anything)
+
+- **[2024-09-27] PhysGen: Rigid-Body Physics-Grounded Image-to-Video Generation** — `Construction`\
+  Infers object boundaries and physical properties from an image, executes force- and torque-conditioned rigid-body simulation, and refines the rendered motion with video diffusion.\
+  [Paper](https://arxiv.org/abs/2409.18964) · [Project](https://stevenlsw.github.io/physgen/) · [Repository](https://github.com/stevenlsw/physgen)\
+  *Scope and release note: Uses supplied 2D Pymunk dynamics rather than synthesized laws or a full 3D physical reconstruction. Perception, simulation, and rendering source are available; custom images require configuration and external model assets.*
 
 - **[2024-06-12] Real2Code: Reconstruct Articulated Objects via Code Generation** — `Construction`\
   Reconstructs object-part meshes from visual observations and predicts joint structure as Python code from oriented bounding boxes, producing articulated models executable in a physics simulator.\
@@ -1968,6 +1993,11 @@ These works are included for their explicit transition representations and verif
   [Paper](https://arxiv.org/abs/2610.37326) · [Project](https://scintbench.github.io)\
   *Scope and release note: This evaluates active interaction rather than only static scene quality. October 27 is arXiv v1; November 26 is v2. No official implementation destination was verified.*
 
+- **[2026-10-26] UnityBench-Mini3D: Evaluating LLM Agents for 3D Game Development in Unity** — `Benchmark`\
+  Evaluates edits to Unity projects with held-out milestone tests over scene structure and runtime behavior, including collision, physical motion, animation, and interactive mechanisms.\
+  [Paper](https://arxiv.org/abs/2610.35980) · [Announcement repository](https://github.com/Unity-China/UnityBench-Mini3D)\
+  *Scope and release note: Included for executable game-scene and behavior evaluation within a broader engine-development benchmark. The repository supplies a challenge gallery; task projects and the evaluation framework remain pending.*
+
 - **[2026-10-19] From Code to Playable Systems: CEGame-Bench for Long-Horizon Game Creation Agents** — `Benchmark` · **CEGame-Bench**  
   Evaluates complete-game creation across five production engines using hidden play-based contracts for gameplay, completion, and saved-world restoration, distinguishing build success from executable game behavior.  
   [Paper](https://arxiv.org/abs/2610.26098)
@@ -2008,6 +2038,11 @@ These works are included for their explicit transition representations and verif
   Generates synthetic biobanks from hidden structural causal programs, executes budgeted experimental interventions, and scores agents’ causal conclusions against the same world’s concealed ground truth.\
   [Paper](https://arxiv.org/abs/2610.09558) · [Project](https://DrugTargetWorld.vercel.app/) · [Documentation repository](https://github.com/sammargolis/DrugTargetWorld/)\
   *Scope and release note: The repository contains documentation and reserved training/testing folders; generator, oracle, scorer, and harness source remain pending. A prebuilt benchmark route is documented but was not run; the causal mechanisms are designed, not recovered biological laws.*
+
+- **[2026-10-07] WorldBench: Evaluating LLMs on Three.js Voxel World Generation** — `Benchmark`\
+  Evaluates generated Three.js voxel worlds by combining source inspection with browser exploration, motion bursts, and clock-controlled rendering to check spatial content and evolving world behavior.\
+  [Paper](https://arxiv.org/abs/2610.10622) · [Repository](https://github.com/KrishBakshi/worldbench)\
+  *Scope and release note: Uses one world-generation prompt, with model-based judgments that can still credit dormant code; it is not a general dynamics-fidelity benchmark. Evaluation source, rubrics, and example outputs are available, with browser and model-service dependencies.*
 
 - **[2026-10-06] WorldSolver: Can LLM Agents Simulate the Physical Dynamics via Solver Generation?** — `Benchmark`  
   Evaluates generated numerical solvers on 168 tasks across seven physical domains within fixed scene scaffolds, separately checking execution, rendered behavior, and physical plausibility of state trajectories.  
@@ -2099,6 +2134,11 @@ These works are included for their explicit transition representations and verif
 - **[2026-08-11] ChemWorld: Programmable Chemical Worlds for Controlled and Replayable Agent Experimentation** — `Benchmark`\
   Compiles reusable chemical process and observation components into executable experimental worlds, separating public agent interfaces from private laws and supporting transactional replay and controlled rule interventions.\
   [Paper](https://arxiv.org/abs/2608.10792) · [Repository](https://github.com/sunyrain/ChemWorld-Public)
+
+- **[2026-08-06] GAUGE: A Measurement-Grounded Benchmark for Physical Fidelity in Simulation Engines and Video World Models** — `Benchmark`\
+  Compares executable physics-engine rollouts and video-model predictions with calibrated real trajectories, diagnosing rigid-body, textile, and deformable-material behavior through task-specific measurements.\
+  [Paper](https://arxiv.org/abs/2608.05948)\
+  *Scope and release note: Evaluates supplied simulators rather than learned code generation. The paper-linked project returned 404, so no accessible official dataset or implementation release was verified.*
 
 - **[2026-07-31] Simulation Code Generation for Fluid Systems using Large Language Models: Benchmarking Models and Prompting Strategies** — `Benchmark`\
   Evaluates generated translators from component graphs to WNTR and Modelica fluid-system programs, comparing code structure, parameter agreement, and simulated behavior against reference models.\
@@ -2235,6 +2275,11 @@ Also see **CWMB** in the GIF-MCTS paper, **CombatStateBench** in Programmable Wo
   [Paper](https://arxiv.org/abs/2611.36315) · [Project](https://garfield-kh.github.io/ProxyVerse-15K/) · [Partial repository](https://github.com/Garfield-kh/ProxyVerse-15K)\
   *Scope and release note: Baseline training/inference source is available, but the construction harness, proxy renderer, and full test inputs are not included. Recorded object trajectories do not supply new-action dynamics.*
 
+- **[2026-11-26] BoschDreams-7V: Controllable Surround-View Video World Model for Long-Horizon Autonomous Driving** — `Perspective`\
+  Renders synchronized surround-camera video from maps and object boxes projected by an explicit traffic simulator, separating rule-based state evolution from autoregressive appearance generation.\
+  [Paper](https://arxiv.org/abs/2611.36334) · [Project](https://jiangchaokang.github.io/boschdreams-7v-report/)\
+  *Scope and release note: Traffic reactions follow supplied policies rather than learned driver dynamics. The author page provides demonstrations and the technical report; no implementation or model-weight release was verified.*
+
 - **[2026-11-25] Neural Rendering Compiler: Generative Video Models as Programmable Renderers** — `Perspective` · **NeurCo**\
   Profiles frozen video models, compiles requested controls into compatible prompts or visual conditions, and generates checked Blender motion programs when proxy video or depth provides a suitable rendering interface.\
   [Paper](https://arxiv.org/abs/2611.34680) · [Project](https://openraiser.github.io/NeurCo/) · [Announcement repository](https://github.com/OpenRaiser/NeurCo)\
@@ -2348,6 +2393,11 @@ Also see **CWMB** in the GIF-MCTS paper, **CombatStateBench** in Programmable Wo
   Examines interactive world models through the action–state–observation loop of game engines and describes a gameplay data engine that aligns actions, engine-exported state, and video.\
   [Paper](https://arxiv.org/abs/2607.14076)\
   *Scope and release note: A perspective and data-engine paper, not a synthesized dynamics architecture. No official dataset or implementation destination was verified.*
+
+- **[2026-04-02] Generative World Renderer** — `Perspective`\
+  Collects synchronized gameplay RGB and geometry/material buffers to train inverse and forward video renderers, enabling appearance edits while the upstream game engine defines scene evolution.\
+  [Paper](https://arxiv.org/abs/2604.02329) · [Project](https://alaya-studio.github.io/renderer/) · [Repository](https://github.com/AlayaLab/AlayaRenderer)\
+  *Scope and release note: Rendering source and fine-tuned checkpoints are available, with external base-model dependencies. The gameplay dataset and collection toolkit remain pending; this is distinct from AlayaRenderer-Flash.*
 
 - **[2026-03-24] RealMaster: Lifting Rendered Scenes into Photorealistic Video** — `Perspective`\
   Builds paired engine-rendered and enhanced videos through keyframe editing and structural propagation, then trains an adapter to translate game-engine sequences while retaining their scene layout and motion.\

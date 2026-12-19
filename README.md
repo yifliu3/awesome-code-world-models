@@ -13,9 +13,9 @@
 
 </div>
 
-**624 papers** and **18 project releases**.
+**637 papers** and **19 project releases**.
 
-**Last literature search: December 18, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
+**Last literature search: December 19, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
 
 ## Contents
 
@@ -79,6 +79,7 @@ Official projects connected to code-defined worlds, including projects without a
 
 | Project | Organization | Verified on | Official resources | Release status |
 | :--- | :--- | :--- | :--- | :--- |
+| **Artifax (artifax-agent)** | sys1own | 2026-12-19 | [Repository](https://github.com/sys1own/artifax-agent) · [Simulator compiler](https://github.com/sys1own/artifax-agent/tree/main/artifax_agent/sim) · [Runtime source](https://github.com/sys1own/artifax-agent/tree/main/crates/artifax_sim_runtime) | System-model composition, deterministic Rust/Python/C++ generation, solver-runtime source, tests, and build guides are available. Requires Python/Rust tooling and model credentials for agent runs. Formal checks are conditional on supplied assumptions; the optional speculative physics pack is not experimentally validated. No standalone paper or end-to-end run verified. |
 | **Symbolic World Models (SWM) for Robot Manipulation** | Object Foundation / Evogenesis (eluanshi7) | 2026-12-17 | [Repository](https://github.com/eluanshi7/swm-libero) · [Reproduction guide](https://github.com/eluanshi7/swm-libero/blob/main/docs/reproduce.md) · [Transition rules](https://github.com/eluanshi7/swm-libero/blob/main/swm/rules.py) | Symbolic state, operator rules, evaluation source, tests, and result summaries are available. Several core search/gating/geometry modules are supplied as Linux x86-64 CPython 3.10 binaries. Physical evaluation requires external perception models and LIBERO-Pro data; no deployment or standalone arXiv paper verified. |
 | **RendererOS-Cache (formerly CWM-CacheOS)** | RenderOS — Yichen Gong and Ziyang Zhang | 2026-12-15 | [Project and demos](https://renderos.dev/blog.html) · [Announcement repository](https://github.com/renderos-ai/rendereros-cache) · [Citation metadata](https://github.com/renderos-ai/rendereros-cache/blob/main/CITATION.cff) | The previous repository redirects here. Current files contain documentation and demos; the technical paper, runtime package, and adapter weights are marked coming soon. The cache source inspected on December 11 is no longer available at its former path. No standalone arXiv paper or runnable release verified. |
 | **LTX-2.5 22B IC-LoRA Layout to Render** | Lightricks | 2026-12-10 | [Model and workflow](https://huggingface.co/Lightricks/LTX-2.5-22b-IC-LoRA-Layout-To-Render) · [Inference source](https://github.com/Lightricks/LTX-2/blob/main/packages/ltx-pipelines/src/ltx_pipelines/ic_lora.py) | Public model card, adapter file listing, ComfyUI workflow listing, and inference source are available. Weight access is gated; separate LTX-2.5 base components are required. Renders authored Blender/Unreal layouts; no standalone adapter paper or end-to-end deployment verified. |
@@ -97,6 +98,8 @@ Official projects connected to code-defined worlds, including projects without a
 | **World Model Planning Reliability (WCTR)** | Zhijing Wu | 2026-11-10 | [Repository](https://github.com/ZhijingWu/world-model-planning-reliability) · [Technical note](https://raw.githubusercontent.com/ZhijingWu/world-model-planning-reliability/main/note/Zhijing_Wu_World_Model_Planning_Note_Final.pdf) | Runtime source, an illustrative example, tests, and retained study records are available. Branch isolation covers restricted Python state operations, not arbitrary side effects; no standalone arXiv paper verified. |
 | **Streaming Code World Model** | Tingting Liao and Guangyi Liu | 2026-10-28 | [Repository](https://github.com/TingtingLiao/streaming-code-world-model) · [Models](https://huggingface.co/Luffuly/streaming-code-world-model) | Training/evaluation source and streaming LoRA checkpoints are available; requires the upstream CWM runtime and base weights. The documented configuration is not real time. No standalone paper verified. |
 | **StreamRender-H3** | NVIDIA | 2026-10-28 | [Project](https://nvlabs.github.io/Sana/Sol-Engine/StreamRender-H3/) · [Source code](https://github.com/NVlabs/Sana/tree/sol-engine/models/streamrender_h3) | Project page and runtime source available; deployment requires external model weights and a compatible multi-GPU environment. No standalone paper destination verified. |
+
+**Artifax** composes proposed physical mechanisms into typed algebraic, implicit, and differential systems, then emits simulator programs using a supplied solver runtime. Its source separates expression checks from numerical execution; formal consistency does not establish that a proposed mechanism matches the physical world.
 
 **Symbolic World Models (SWM) for Robot Manipulation** maintains explicit predicates and STRIPS-style preconditions and effects, using three-valued checks to gate symbolic plans before geometric or learned skills execute them. The repository also describes offline knowledge revision. Supplied transition-rule source establishes an executable symbolic representation; the manuscript remains in preparation and reported benchmark comparisons were not independently reproduced.
 
@@ -506,6 +509,11 @@ Official projects connected to code-defined worlds, including projects without a
 
 ## Learning executable dynamics and planning
 
+- **[2026-12-17] Learning symbolic Koopman representations to discover governing equations from sparse observations** — `Core`\
+  Selects symbolic observable functions for sampled trajectories, extracts sparse continuous-time equations from their Koopman generator, and refines the recovered dynamics against increments and integrated rollouts.\
+  [Paper](https://arxiv.org/abs/2612.27891) · [Repository](https://github.com/kaixinzeng/SEEK)\
+  *Scope and release note: Discovers explicit vector fields within supplied symbolic families rather than arbitrary simulator architectures. Equation-discovery source, demo inputs, experiment configurations, and replay archives are available; full experiment reruns can require additional dependencies.*
+
 - **[2026-12-11] CoWISE: Jointly Training LLM Agents and World Models to Express and Use World Information** — `Core`\
   Jointly trains an agent and a world model that can revise a Python program and persistent JSON belief, execute candidate-action predictions, and use those predictions to keep or revise actions.\
   [Paper](https://arxiv.org/abs/2612.18226) · [Repository](https://github.com/HKUST-KnowComp/CoWISE)\
@@ -884,6 +892,21 @@ Official projects connected to code-defined worlds, including projects without a
 ## Executable scene and 4D world construction
 
 These papers construct executable environments; their goals differ from identifying unknown transition dynamics through interaction.
+
+- **[2026-12-17] Act, Observe, Evolve: Dynamics-Grounded Real2Sim2Real for Adaptive Deformable Manipulation** — `Construction`\
+  Constructs deformable simulation assets from recorded interactions, fits shared material and contact parameters, and uses replay plus branched rehearsals to refine both the assets and executable manipulation skills.\
+  [Paper](https://arxiv.org/abs/2612.28265) · [Project](https://tsingqingyun.github.io/AOE-Act-Observe-Evolve/)\
+  *Scope and release note: Newton supplies the solvers; the method identifies object mechanics and parameters rather than synthesizing new physical laws. The author project provides demonstrations and marks code coming soon.*
+
+- **[2026-12-17] Bridging Scene Generation and Reconstruction through Anchor-Guided Correspondences** — `Construction`\
+  Aligns image features and generated scene geometry through spatial anchors, then separates objects and assigns vision-language-estimated physical parameters so a physical agent can simulate the reconstructed scene.\
+  [Paper](https://arxiv.org/abs/2612.28724)\
+  *Scope and release note: PAGE is included for its explicit object-level simulation application beyond static reconstruction. The paper does not establish learned transition laws, and no official implementation destination was verified.*
+
+- **[2026-12-17] Developing a CO$_2$ Storage Study with a Simulation Agent: A Worked Investigation Based on SPE11** — `Construction`\
+  Uses a simulator-connected agent to construct and revise reservoir models, run alternative injection scenarios, and compare monitoring choices against forecast uncertainty in a synthetic storage study.\
+  [Paper](https://arxiv.org/abs/2612.28434) · [Framework repository](https://github.com/SINTEF-agentlab/makker)\
+  *Scope and release note: JutulDarcy supplies the flow equations; a researcher guides the study while the agent writes model and analysis scripts. The paper-linked Makker framework and release are available, but this check did not reproduce the study or verify its complete archived session.*
 
 - **[2026-12-16] LidarCity: LiDAR Simulation in a Procedurally Generated World** — `Construction`\
   Uses coding agents to reconstruct driving scenes, collect regional assets, and tune a procedural city generator; animated objects and sensor raycasting turn generated scenes into 4D LiDAR simulations.\
@@ -1741,6 +1764,21 @@ These papers construct executable environments; their goals differ from identify
 
 These works are included for their explicit transition representations and verification or planning interfaces, not because all of them synthesize general-purpose simulators.
 
+- **[2026-12-17] MosaicPFN: Behavioral Operator Tables for Agent World Modeling** — `Related`\
+  Infers missing rows of finite-state transition and observation tables from partial interaction traces, separating reusable object rules from the graph that connects objects and testing transfer of inferred tables between layouts.\
+  [Paper](https://arxiv.org/abs/2612.28765)\
+  *Scope and release note: The representation is a bounded symbolic lookup table predicted by a neural model, not synthesized general-purpose code. Transfer is evaluated on fixed trajectories rather than closed-loop control. The paper-linked repository returned HTTP 404, so no implementation release is linked.*
+
+- **[2026-12-17] HERON-WorldRUA-Preview: Agentic Robots That Understand Their World Instead of Memorizing Tasks** — `Related`\
+  Maintains robot geometry, measured scene objects, and grasp ownership in a shared Python state, checks candidate motions against that state before moving, and revises it using visual measurements and contact feedback.\
+  [Paper](https://arxiv.org/abs/2612.29099)\
+  *Scope and release note: WorldRUA supplies geometric and grasp/release rules rather than learning physical laws; its zero-step checks test motion feasibility, not full contact-dynamics rollouts. The paper announces code without a verified implementation destination.*
+
+- **[2026-12-17] Do LLMs Need a Domain? Learning Action Models for Generalized Planning** — `Related`\
+  Learns PDDL action models from observed state-action trajectories and uses their preconditions and effects to guide and validate LLM-synthesized planning programs across new instances of the same domain.\
+  [Paper](https://arxiv.org/abs/2612.28069)\
+  *Scope and release note: Compares symbolic action-model learners with LLM-written domains and trajectory-only prompting; it does not introduce a physical simulator. No official paper-specific implementation destination was verified.*
+
 - **[2026-12-10] Planning with Horn Inclusions under Coherence Update Semantics in DL-Lite (Extended Version)** — `Related`\
   Defines priority-based updates for ontology-backed action models and compiles their preconditions, effects, and inferred consequences into PDDL for symbolic planning.\
   [Paper](https://arxiv.org/abs/2612.17000)\
@@ -1863,8 +1901,8 @@ These works are included for their explicit transition representations and verif
 
 - **[2026-11-08] Spatial Harness: Grounding Spatial Reasoning in Executable World States with Physics Engines** — `Related`\
   Estimates a shared object-and-camera layout from images and language, instantiates proxies in MuJoCo, and answers spatial questions through executable viewpoint changes, measurements, and rendered feedback; the scene itself remains static.\
-  [Paper](https://arxiv.org/abs/2611.11344) · [Placeholder repository](https://github.com/tmlr-group/Spatial-Harness)\
-  *Release note: The author-linked repository contains an overview and promises a later release; implementation source was not available on November 11, 2026, despite the abstract's code-availability statement.*
+  [Paper](https://arxiv.org/abs/2611.11344) · [Repository](https://github.com/tmlr-group/Spatial-Harness)\
+  *Release note: As of December 19, 2026, the author-linked repository provides scene-state, perception, reasoning, evaluation, and MuJoCo source plus setup guides. Execution requires external vision/language models, benchmark inputs, and rendering dependencies; no end-to-end run was reproduced.*
 
 - **[2026-11-02] Creating Hybrid Interactive Narrative Systems with LLM: From Formal Description to Evaluation** — `Related`\
   Runs interchangeable narrative managers over shared symbolic facts, action preconditions, effects, and goals, enforcing operation applicability and comparing the resulting state-transition traces.\
@@ -1909,7 +1947,8 @@ These works are included for their explicit transition representations and verif
 
 - **[2026-09-30] Asking the World: Generalist Physical Reasoning through Agentic World Modeling and Probing** — `Related` · **ATW**  
   Constructs, calibrates, and probes task-relevant worlds through semantic operations on the fixed PolyWorld physics engine, using simulation and interventions for physical reasoning rather than synthesizing new engine dynamics.  
-  [Paper](https://arxiv.org/abs/2609.39135)
+  [Paper](https://arxiv.org/abs/2609.39135) · [Project](https://asking-the-world.github.io/) · [Repository](https://github.com/PIER-Lab/Asking-the-World)\
+  *Release note: The author project now links modeling, probing, evaluation, and installation source. Full use requires external perception assets, CLEVRER/ContPhy data, model services, CUDA, and PolyWorld dependencies; no end-to-end run was reproduced.*
 
 - **[2026-09-25] Representation-Guided Generation and Integration of Executable Programs for Robot Manipulation** — `Related` · **RIVET**  
   Generates reusable perception, rendering, relation-inference, and planning programs around shared object poses and a relation graph; the planner encodes task-level action preconditions and state transitions for manipulation.  
@@ -2021,6 +2060,11 @@ These works are included for their explicit transition representations and verif
   [Paper](https://arxiv.org/abs/2604.08712)\
   *Scope and release note: No official implementation destination was verified. April 20 and 21, 2026 are revisions; the entry uses the April 9 first-submission date.*
 
+- **[2026-04-04] Build on Priors: Vision--Language--Guided Neuro-Symbolic Imitation Learning for Data-Efficient Real-World Robot Manipulation** — `Related`\
+  Builds a symbolic state-transition graph from demonstrations and vision-language skill labels, synthesizes a PDDL domain with answer-set programming, and uses the learned operators to select relevant observations and controls for imitation learning.\
+  [Paper](https://arxiv.org/abs/2604.03759)\
+  *Scope and release note: Learns task-level action abstractions alongside skill policies rather than general physical dynamics. No official paper-specific implementation destination was verified.*
+
 - **[2026-03-25] Language Models as Higher-Order Planning Formalizers** — `Related`\
   Generates compact Python programs that expand recurring structure in natural-language tasks into PDDL problem instances, then uses symbolic solvers to plan over the resulting worlds.\
   [Paper](https://arxiv.org/abs/2603.23844)\
@@ -2044,6 +2088,11 @@ These works are included for their explicit transition representations and verif
   Expresses survival-game state, action eligibility, and resource updates as declarative event-graph rules, with an interpreter propagating changes and triggering reactions when their conditions become true.\
   [Paper](https://arxiv.org/abs/2601.07964)\
   *Scope and release note: The paper demonstrates handwritten rules and small prototypes; LLM-driven model generation and production-engine integration are future directions. No official implementation destination was verified.*
+
+- **[2025-11-06] GraSP-VLA: Graph-based Symbolic Action Representation for Long-Horizon Planning with VLA Policies** — `Related`\
+  Aggregates scene relations across demonstration frames, extracts PDDL action preconditions and effects from relational changes, and uses those operators to coordinate pretrained low-level manipulation policies.\
+  [Paper](https://arxiv.org/abs/2511.04357)\
+  *Scope and release note: The learned symbolic model describes demonstrated object interactions; it is distinct from the VLA controllers that execute actions. No official paper-specific implementation destination was verified.*
 
 - **[2025-10-23] Using Large Language Models for Abstraction of Planning Domains - Extended Version** — `Related`\
   Prompts a language model to abstract supplied PDDL domains and problems around a stated objective, combining or hiding actions, predicates, and parameters before symbolic and expert checks.\
@@ -2189,6 +2238,11 @@ These works are included for their explicit transition representations and verif
 
 ## Benchmarks and evaluation
 
+- **[2026-12-17] DriveMirror: Benchmarking Executable Driving Scene Construction from Video and Language** — `Benchmark`\
+  Evaluates coding agents that reconstruct executable Blender driving scenes from video or an image with language, scoring time-dependent fidelity, geometry, ego motion, and traffic plausibility before testing edited scenes with driving policies.\
+  [Paper](https://arxiv.org/abs/2612.29442) · [Project](https://h-embodvis.github.io/DriveMirror/) · [Repository](https://github.com/H-EmbodVis/DriveMirror)\
+  *Scope and release note: Benchmark annotations, rubric banks, prompts, generation tasks, and evaluation source are available. Original driving recordings are not redistributed; full use requires external datasets, Blender, an agent harness, and model access.*
+
 - **[2026-12-16] 3DSceneBench: Can Coding Agents Build Functional and Versatile 3D Worlds?** — `Benchmark`\
   Tests whether one agent-built simulated room supports varied object interactions and multistage activities, comparing geometry, appearance, and executed outcomes with a human-checked reference world.\
   [Paper](https://arxiv.org/abs/2612.25847) · [Project](https://pranalabs.github.io/3DSceneBench/) · [Repository](https://github.com/PranaLabs/3DSceneBench)\
@@ -2203,6 +2257,11 @@ These works are included for their explicit transition representations and verif
   Uses browser-executable toy environments to separate perception and control from hidden-state exploration and action-effect rule induction, with visual observations and checked interaction outcomes.\
   [Paper](https://arxiv.org/abs/2612.26079) · [Repository](https://github.com/bijiaxihh/Toy-Challenge)\
   *Scope and release note: Coding agents construct the supplied Three.js/Canvas tasks, with Rapier physics where needed; evaluated agents act inside them rather than generate the world model. Task, oracle, verifier, and runner source are available; execution requires browser/container dependencies.*
+
+- **[2026-12-16] ToyBlocks: A Simulation Framework for Scalable, Controlled Experiments in Robot Manipulation** — `Benchmark`\
+  Uses a shared PDDL task specification to generate block-manipulation demonstrations, execute hierarchical skills in physics simulation, and evaluate policies with state predicates and controlled task holdouts.\
+  [Paper](https://arxiv.org/abs/2612.27334) · [Repository](https://github.com/allenai/ToyBlocks)\
+  *Scope and release note: Supplies executable task models and physical worlds rather than learning their dynamics. Generation, training, and evaluation source are available; running the framework requires Isaac Sim/Isaac Lab, external assets, and compatible GPUs.*
 
 - **[2026-12-15] Scene2Flow: Evaluating End-to-End Autonomous Driving Beyond the Ego Vehicle** — `Benchmark`\
   Evaluates how visual driving policies change surrounding traffic in reconstructed, rendered scenes. Explicit car-following and lane-change rules make background vehicles react to ego actions, while matched initial states and time windows support comparisons of traffic disturbances and collision aftermath. Supplies reactive dynamics for evaluation rather than learning them.\
@@ -2651,6 +2710,11 @@ These works are included for their explicit transition representations and verif
   [Paper](https://arxiv.org/abs/2610.02715)\
   *Version note: this replaces the withdrawn May 13 submission under arXiv:2605.13335; October 2 is the replacement record's v1 date, not a newly counted paper.*
 
+- **[2026-10-02] WebUIProof: Benchmarking WebUI Code Generators with UI-Agent Execution Harness** — `Benchmark`\
+  Tests generated browser applications through actions and resulting-state assertions, including a dedicated set of interactive Three.js physics and particle scenes.\
+  [Paper](https://arxiv.org/abs/2610.02617) · [Partial repository](https://github.com/yunyuntsai/webuiproof-benchmark)\
+  *Scope and release note: Inclusion concerns the executable 3D simulation tasks rather than ordinary webpage generation. The official repository exposes evaluation source and 149 general UI tasks; release of the paper’s 70 simulation tasks was not established.*
+
 - **[2026-10-01] World Editing: Intervening on Executable Worlds at Increasing Depth** — `Benchmark` · **IGMWorld / IGMBench**  
   Evaluates coding agents that modify properties, entities, dynamics, and systems in existing executable games, checking requested behavior and preservation of unaffected properties at runtime.  
   [Paper](https://arxiv.org/abs/2610.02331) · [Project](https://vinesmsuic.github.io/IGMWorld/) · [Repository](https://github.com/vinesmsuic/IGMWorld/)  
@@ -2799,6 +2863,11 @@ These works are included for their explicit transition representations and verif
 Also see **CWMB** in the GIF-MCTS paper, **CombatStateBench** in Programmable World Model, and **Code4D** in Code2Worlds. These are not counted as additional papers.
 
 ## Adjacent renderers, perspectives, and data engines
+
+- **[2026-12-17] Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics** — `Perspective`\
+  Uses coding agents to specialize dynamics, collision, and training kernels for a GPU physics engine, while calibrated scene snapshots support policy previews and comparison with observed robot motion.\
+  [Paper](https://arxiv.org/abs/2612.29337)\
+  *Scope and release note: Included as infrastructure connected to agent-built simulators and a prototype RoboSimStudio bridge. Dynamics build on supplied Bullet/TDS algorithms; the bridge has limited scene support, and no paper-specific engine release or reported speedup was independently verified.*
 
 - **[2026-12-16] AuraWorld: An Agent Harness for Self-Evolving Code to World** — `Perspective`\
   Builds and checks executable scene/task proxies, reviews their generated videos, and iteratively trains a world-specific renderer adapter on accepted pairs, using failures to guide subsequent tasks and repairs.\

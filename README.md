@@ -13,9 +13,9 @@
 
 </div>
 
-**637 papers** and **19 project releases**.
+**642 papers** and **19 project releases**.
 
-**Last literature search: December 19, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
+**Last literature search: December 20, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
 
 ## Contents
 
@@ -172,6 +172,11 @@ Official projects connected to code-defined worlds, including projects without a
   Compiles traffic events and actor missions into executable scenarios, advances explicit vehicle state under responsive controls, and conditions multi-camera video rendering on the resulting trajectories.\
   [Paper](https://arxiv.org/abs/2612.17071) · [Project](https://young-tianyi.github.io/driveverse/) · [Partial repository](https://github.com/young-tianyi/driveverse)\
   *Scope and release note: The motion integrator is supplied rather than learned. Simulation, actor-control, and benchmark source are available; the outer experience-memory refinement loop remains pending and rendering requires external models.*
+
+- **[2026-12-10] PhysHow: Grounding Procedural Knowledge into Physical Experience** — `Core`\
+  Turns written procedures into MuJoCo scenes, state-triggered interaction rules, task checks, and expert policies, revising generated programs until idle trials fail and expert rollouts succeed across sampled layouts.\
+  [Paper](https://arxiv.org/abs/2612.17324) · [Project](https://physhow.github.io/) · [Repository](https://github.com/PhysHow/PhysHow) · [Released environments](https://huggingface.co/datasets/PhysHow/PhysHow-Studio)\
+  *Scope and release note: MuJoCo supplies rigid-body dynamics; generated rules add task-specific effects such as filling, spilling, and breakage. Generation and evaluation source plus 200 environments are available, versus 500 described in the paper. Full use requires external assets, Linux/GPU rendering, and model/container dependencies.*
 
 - **[2026-12-09] WorldScape 3.0: Reality-Grounded Agentic World Models for Open-Ended Interaction** — `Core`\
   Builds and revises versioned scene programs with collision geometry, joints, and reactive rules, executes shared physics for ongoing interaction, and renders each participant’s view from the evolving state.\
@@ -514,10 +519,20 @@ Official projects connected to code-defined worlds, including projects without a
   [Paper](https://arxiv.org/abs/2612.27891) · [Repository](https://github.com/kaixinzeng/SEEK)\
   *Scope and release note: Discovers explicit vector fields within supplied symbolic families rather than arbitrary simulator architectures. Equation-discovery source, demo inputs, experiment configurations, and replay archives are available; full experiment reruns can require additional dependencies.*
 
+- **[2026-12-16] Beyond Blind Operators: Large Language Models as Semantic Guides in Evolutionary-Based Symbolic Regression** — `Core`\
+  Uses language-model suggestions within genetic programming to search symbolic expressions, including state- and input-dependent equations for disc angular acceleration and fermenter pressure change.\
+  [Paper](https://arxiv.org/abs/2612.26359)\
+  *Scope and release note: Included for explicit dynamical rate models in the Friction and Pressure tasks; the resistor task is static. Evaluation measures derivative regression and search behavior rather than closed-loop simulation fidelity. No official implementation destination was verified.*
+
 - **[2026-12-11] CoWISE: Jointly Training LLM Agents and World Models to Express and Use World Information** — `Core`\
   Jointly trains an agent and a world model that can revise a Python program and persistent JSON belief, execute candidate-action predictions, and use those predictions to keep or revise actions.\
   [Paper](https://arxiv.org/abs/2612.18226) · [Repository](https://github.com/HKUST-KnowComp/CoWISE)\
   *Scope and release note: Paper-linked training and rollout source is available. Code prediction is optional, and the reported reinforcement learning largely shifts predictions toward text; model weights, benchmark assets, and serving dependencies remain external.*
+
+- **[2026-12-11] Discovering Hidden Dynamics and Reconstructing Continuous-time Evolution of Black-box Systems from Endpoint-only Observations** — `Core`\
+  Infers sparse differential equations from paired initial and terminal observations, refines their coefficients jointly with unobserved trajectories, and uses the identified equations to constrain a continuous-time prediction surrogate.\
+  [Paper](https://arxiv.org/abs/2612.18727)\
+  *Scope and release note: Equation discovery assumes a supplied function library and sparsity. The later nonlinear-system demonstrations use known governing equations; they are not additional discoveries. No official implementation destination was verified.*
 
 - **[2026-12-07] Programmatic Discovery of Physical Dynamics** — `Core`\
   Searches over complete simulation programs, revising physical mechanisms, boundary conditions, state representations, and numerical solvers against measured trajectories while retaining the program history.\
@@ -1416,6 +1431,11 @@ These papers construct executable environments; their goals differ from identify
   Reconstructs robot demonstrations as executable world programs, combining camera-anchored scene decomposition, specialist reconstruction tools, and verification-guided repair to support physical interaction and trajectory replay.  
   [Paper](https://arxiv.org/abs/2610.31834) · [Project](https://worldmirror-page.github.io/)
 
+- **[2026-10-21] Template-Guided General-Purpose Agent for Closed-Loop TCAD Device Optimization** — `Construction`\
+  Uses executable semiconductor-device templates to guide a coding agent that edits geometry and simulation parameters, runs Sentaurus, repairs failures, and revises device designs from electrical-response feedback.\
+  [Paper](https://arxiv.org/abs/2612.25247)\
+  *Scope and release note: Sentaurus supplies the physics and templates bound the design space; the method does not learn new device laws. No paper-specific implementation release was verified. The abstract and v1 history report October 21, 2026 despite the December identifier.*
+
 - **[2026-10-20] NeoWorld-3: From Pixels to Code-Defined Physical Worlds** — `Construction`  
   Reconstructs objects and scenes as tunable geometry programs, combining agentic code revision, differentiable parameter fitting, and articulation checks to prepare interactive digital twins.  
   [Paper](https://arxiv.org/abs/2610.27690) · [Project](https://neoworldproject.github.io/Studio/) · [Announcement repository](https://github.com/NeoWorldProject/NeoWorldStudio)  
@@ -1778,6 +1798,11 @@ These works are included for their explicit transition representations and verif
   Learns PDDL action models from observed state-action trajectories and uses their preconditions and effects to guide and validate LLM-synthesized planning programs across new instances of the same domain.\
   [Paper](https://arxiv.org/abs/2612.28069)\
   *Scope and release note: Compares symbolic action-model learners with LLM-written domains and trajectory-only prompting; it does not introduce a physical simulator. No official paper-specific implementation destination was verified.*
+
+- **[2026-12-14] Non-Deterministic Planning with Axioms** — `Related`\
+  Extends a nondeterministic planner to evaluate derived-state axioms and conditional action outcomes, with game and planning domains that test the resulting symbolic policy representation.\
+  [Paper](https://arxiv.org/abs/2612.23362)\
+  *Scope and release note: The PR2χ planner executes supplied symbolic domain models rather than learning environment laws. The paper introduces seven benchmark domains; no official implementation destination was verified.*
 
 - **[2026-12-10] Planning with Horn Inclusions under Coherence Update Semantics in DL-Lite (Extended Version)** — `Related`\
   Defines priority-based updates for ontology-backed action models and compiles their preconditions, effects, and inferred consequences into PDDL for symbolic planning.\

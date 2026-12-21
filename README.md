@@ -13,9 +13,9 @@
 
 </div>
 
-**642 papers** and **19 project releases**.
+**653 papers** and **20 project releases**.
 
-**Last literature search: December 20, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
+**Last literature search: December 21, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
 
 ## Contents
 
@@ -79,6 +79,7 @@ Official projects connected to code-defined worlds, including projects without a
 
 | Project | Organization | Verified on | Official resources | Release status |
 | :--- | :--- | :--- | :--- | :--- |
+| **inverseCWM — Inverse Code World Modeling** | kevinwang363 | 2026-12-21 | [Project and recordings](https://kevinwang363.github.io/inverseCWM/) · [Project repository](https://github.com/kevinwang363/inverseCWM) · [Browser demo source](https://github.com/kevinwang363/inverseCWM/tree/main/worlds) | Project page, recorded rollouts, and browser-demo source with scripted motion are available. The page discloses manual completion and scripted interactions; generated films are prerecorded. No standalone paper or reconstruction/rendering pipeline release was verified, and no demo was executed. |
 | **Artifax (artifax-agent)** | sys1own | 2026-12-19 | [Repository](https://github.com/sys1own/artifax-agent) · [Simulator compiler](https://github.com/sys1own/artifax-agent/tree/main/artifax_agent/sim) · [Runtime source](https://github.com/sys1own/artifax-agent/tree/main/crates/artifax_sim_runtime) | System-model composition, deterministic Rust/Python/C++ generation, solver-runtime source, tests, and build guides are available. Requires Python/Rust tooling and model credentials for agent runs. Formal checks are conditional on supplied assumptions; the optional speculative physics pack is not experimentally validated. No standalone paper or end-to-end run verified. |
 | **Symbolic World Models (SWM) for Robot Manipulation** | Object Foundation / Evogenesis (eluanshi7) | 2026-12-17 | [Repository](https://github.com/eluanshi7/swm-libero) · [Reproduction guide](https://github.com/eluanshi7/swm-libero/blob/main/docs/reproduce.md) · [Transition rules](https://github.com/eluanshi7/swm-libero/blob/main/swm/rules.py) | Symbolic state, operator rules, evaluation source, tests, and result summaries are available. Several core search/gating/geometry modules are supplied as Linux x86-64 CPython 3.10 binaries. Physical evaluation requires external perception models and LIBERO-Pro data; no deployment or standalone arXiv paper verified. |
 | **RendererOS-Cache (formerly CWM-CacheOS)** | RenderOS — Yichen Gong and Ziyang Zhang | 2026-12-15 | [Project and demos](https://renderos.dev/blog.html) · [Announcement repository](https://github.com/renderos-ai/rendereros-cache) · [Citation metadata](https://github.com/renderos-ai/rendereros-cache/blob/main/CITATION.cff) | The previous repository redirects here. Current files contain documentation and demos; the technical paper, runtime package, and adapter weights are marked coming soon. The cache source inspected on December 11 is no longer available at its former path. No standalone arXiv paper or runnable release verified. |
@@ -98,6 +99,8 @@ Official projects connected to code-defined worlds, including projects without a
 | **World Model Planning Reliability (WCTR)** | Zhijing Wu | 2026-11-10 | [Repository](https://github.com/ZhijingWu/world-model-planning-reliability) · [Technical note](https://raw.githubusercontent.com/ZhijingWu/world-model-planning-reliability/main/note/Zhijing_Wu_World_Model_Planning_Note_Final.pdf) | Runtime source, an illustrative example, tests, and retained study records are available. Branch isolation covers restricted Python state operations, not arbitrary side effects; no standalone arXiv paper verified. |
 | **Streaming Code World Model** | Tingting Liao and Guangyi Liu | 2026-10-28 | [Repository](https://github.com/TingtingLiao/streaming-code-world-model) · [Models](https://huggingface.co/Luffuly/streaming-code-world-model) | Training/evaluation source and streaming LoRA checkpoints are available; requires the upstream CWM runtime and base weights. The documented configuration is not real time. No standalone paper verified. |
 | **StreamRender-H3** | NVIDIA | 2026-10-28 | [Project](https://nvlabs.github.io/Sana/Sol-Engine/StreamRender-H3/) · [Source code](https://github.com/NVlabs/Sana/tree/sol-engine/models/streamrender_h3) | Project page and runtime source available; deployment requires external model weights and a compatible multi-GPU environment. No standalone paper destination verified. |
+
+**inverseCWM** proposes reconstructing a playable 3D proxy from video and rendering its action rollouts with a video model. Released browser examples contain explicit motion programs, while the page acknowledges manual scene completion, scripted interactions, selected generations, and a supplied game program in one demonstration. These artifacts establish a demo release, not a verified general reconstruction system.
 
 **Artifax** composes proposed physical mechanisms into typed algebraic, implicit, and differential systems, then emits simulator programs using a supplied solver runtime. Its source separates expression checks from numerical execution; formal consistency does not establish that a proposed mechanism matches the physical world.
 
@@ -389,6 +392,11 @@ Official projects connected to code-defined worlds, including projects without a
   Maintains an extensible object-state table whose action outcomes execute as deterministic updates, then renders coarse geometric conditions for video generation across persistent interaction histories.\
   [Paper](https://arxiv.org/abs/2610.01614) · [Project](https://madaoer.github.io/projects/oneira/) · [Repository](https://github.com/Madaoer/Oneira)\
   *Scope and release note: The table records interaction outcomes while detailed motion remains video-generated. Training, inference, and condition-building source are available, but the coding-agent harness remains pending; external perception models, base weights, and GPU resources are required.*
+
+- **[2026-09-30] RSIGame: Autonomous Agentic Game Development with Recursive Self-improvement** — `Core`\
+  Iteratively plays, diagnoses, edits, and replays generated Godot and Phaser games, maintaining a development checklist and a best checkpoint while optionally training the generator on verified development traces.\
+  [Paper](https://arxiv.org/abs/2609.39045) · [Repository](https://github.com/WenyiWU0111/RSIGame) · [Project](https://huggingface.co/spaces/RSIGame/rsigame-page)\
+  *Scope and release note: Synthesizes and repairs executable game rules and interaction behavior within supplied engines; it does not infer physical laws. Development-loop source is available, with separate GameCraft-Bench, repair-agent, engine, replay-tool, and model-service dependencies.*
 
 - **[2026-09-22] Code Plans, Diffusion Renders: Open-Ended Generative World Modeling** — `Core` · **CoDeR**  
   Coordinates five roles to turn high-level concepts into executable world rules and dynamics, with video models rendering observations of persistent, autonomously evolving multi-agent worlds.  
@@ -856,6 +864,11 @@ Official projects connected to code-defined worlds, including projects without a
   [Paper](https://arxiv.org/abs/2604.18292) · [Project](https://agent-tars-world.github.io/-/) · [Repository](https://github.com/RUC-NLPIR/Agent-World)\
   *Scope and release note: The repository provides a selected environment subset and graph-based task synthesis; complete environment-discovery and reinforcement-learning reproduction are not established. These are tool-interface worlds.*
 
+- **[2026-03-11] Safe and Scalable Web Agent Learning via Recreated Websites** — `GUI`\
+  VeriEnv reconstructs websites as executable frontends, backends, and databases, then adds a Python SDK, reset controls, and programmatic task judges. Browser interaction guides repairs before agents train against the recreated environments.\
+  [Paper](https://arxiv.org/abs/2603.10505) · [Repository](https://github.com/kyle8581/VeriEnv)\
+  *Scope and release note: Models application behavior through synthesized software rather than predicting screenshots alone. Generation scripts, browser-agent integrations, and five example websites are available; execution requires browser, Python/Node, and model-service dependencies. Generated checks do not prove complete behavioral equivalence to the original sites.*
+
 - **[2026-03-05] WebFactory: Automated Compression of Foundational Language Intelligence into Grounded Web Agents** — `GUI`\
   Synthesizes offline websites with versioned content and interaction logic, extracts navigation and workflow specifications, and uses state-changing tasks and replay checks to generate agent-training trajectories.\
   [Paper](https://arxiv.org/abs/2603.05044) · [Repository](https://github.com/sicheng-fan/WebFactory)\
@@ -1288,6 +1301,11 @@ These papers construct executable environments; their goals differ from identify
   [Paper](https://arxiv.org/abs/2611.30013) · [Repository](https://github.com/OpenDCAI/GameFactory-3A) · [Method guide](https://github.com/OpenDCAI/GameFactory-3A/blob/main/docs/GameFactory3A-Motion/README.md) · [Benchmark assets](https://huggingface.co/datasets/zbhpku/DivDynBench)\
   *Scope and release note: Executor source, example configurations, meshes, rigs, and task specifications are available. This constructs articulated motion rather than learning physical laws; the dataset does not bundle the complete judging and aggregation protocol.*
 
+- **[2026-11-23] Real2Worlds2Real: Scaling Self-Improving Agentic Real2Sim2Real for Robot Manipulation** — `Construction`\
+  Builds editable objects and scenes from visual observations, varies them into task-compatible digital cousins, and checks their interactions before coordinating simulated policy development. Blender programs define geometry and articulation; physical parameters are refined using rollout evidence.\
+  [Paper](https://arxiv.org/abs/2611.31098) · [Project](https://real2worlds2real.github.io/) · [Repository](https://github.com/real2worlds2real/real2worlds2real)\
+  *Scope and release note: PhysX and Newton supply the solvers. Reconstruction, policy, and integration source is available, but task-specific backends and real-robot workers are not all bundled; simulator dependencies and model access are external. No deployment or real-world transfer was reproduced.*
+
 - **[2026-11-22] GameAnything: From Any Inspirations to Playable Game Worlds** — `Construction`\
   Adapts multimodal references into executable game modifications, using independent playtesting, recorded development state, and reusable lessons to revise mechanics and events while checking preservation of existing behavior.\
   [Paper](https://arxiv.org/abs/2611.29238) · [Project](https://huggingface.co/spaces/GameAnything/GameAnything) · [Repository](https://github.com/AetherLabsAI/GameAnything) · [Benchmark repository](https://github.com/AetherLabsAI/GameAnything-Bench)\
@@ -1357,6 +1375,11 @@ These papers construct executable environments; their goals differ from identify
   Builds deformable assets with structure-specific geometry and physical settings, calibrates effective solver parameters with language-model assistance, and screens frozen configurations on interactions distinct from calibration.\
   [Paper](https://arxiv.org/abs/2611.23056) · [Project](https://sjijs.github.io/RFW-S_website/)\
   *Release and scope note: Public asset and implementation links remain pending. Acceptance is configuration-specific; the deformation-derived integrity score is not a fracture simulation or a quantitative real-world transfer guarantee.*
+
+- **[2026-11-17] MAVE: Reconstructing Editable 3D Blockouts from Film Shots** — `Construction`\
+  Recovers cameras and human motion from film shots, then executes Blender edits to build an environment consistent with depth, support, and occlusion evidence. Editable animated blockouts support camera and character-path changes and provide controls for video generation.\
+  [Paper](https://arxiv.org/abs/2611.22464) · [Project](https://yfchang-cv.github.io/MAVE/) · [Repository](https://github.com/yfChang-cv/MAVE) · [Benchmark annotations](https://huggingface.co/datasets/yfChang/MAVE)\
+  *Scope and release note: Reconstruction fixes recovered camera and pose tracks while refining geometry and per-track scale; it does not learn interaction dynamics. Pipeline and evaluation source plus benchmark annotations are available. Film media is gated, and full execution requires Blender, perception models, and model services.*
 
 - **[2026-11-16] EmbedGym: Letting Coding Agents Develop and Debug Embedded Firmware Without Physical Hardware** — `Construction`\
   Synthesizes and tests executable peripheral state machines from datasheets and driver examples, couples them to MCU emulators and circuit/network models, and builds timed interaction tasks for firmware agents.\
@@ -1703,6 +1726,11 @@ These papers construct executable environments; their goals differ from identify
 - **[2026-03-07] AutoUE: Automated Generation of 3D Games in Unreal Engine via Multi-Agent Systems** — `Construction`\
   Builds procedural scene graphs and C++ gameplay modules from text, binds object interactions to those modules, and generates runtime playtests using engine documentation and design constraints.\
   [Paper](https://arxiv.org/abs/2603.07106) · [Repository](https://github.com/Pluto156/AutoUE)
+
+- **[2026-02-27] Agentic Scientific Simulation: Execution-Grounded Model Construction and Reconstruction** — `Construction`\
+  JutulGPT translates reservoir descriptions into Julia simulation programs, retrieves simulator documentation, and revises model choices using static checks and solver diagnostics. Reconstruction experiments expose how omitted assumptions lead to different executable physical models.\
+  [Paper](https://arxiv.org/abs/2603.00214) · [Repository](https://github.com/SINTEF-agentlab/JutulGPT)\
+  *Scope and release note: JutulDarcy supplies conservation equations and numerical solvers; successful execution does not establish a unique intended model. Agent source and examples are available with Python, Julia, simulator, and model-service dependencies. The abstract reports February 27 despite the 2603 identifier.*
 
 - **[2026-02-16] PhyScensis: Physics-Augmented LLM Agents for Complex Physical Scene Arrangement** — `Construction`\
   Proposes object arrangements as spatial and physical predicates, resolves them with geometry and simulation checks, and samples perturbations to control stability in scenes used for robot manipulation.\
@@ -2297,6 +2325,11 @@ These works are included for their explicit transition representations and verif
   [Paper](https://arxiv.org/abs/2612.24648) · [Project](https://562590763.github.io/MATE-CAD-Benchmark/) · [Repository](https://github.com/562590763/MATE-CAD-Benchmark)\
   *Scope and release note: The behavior-specification and motion tests establish the executable-world connection. Scoring source and 57 functional cases are available; CAD backend dependencies and separate assembly archives are required for broader evaluation.*
 
+- **[2026-12-15] Can LLMs Plan Without PDDL Post-Training?** — `Benchmark`\
+  Audits public Olmo 3 training corpora and compares post-training checkpoints on 977 supplied IPC planning tasks. Generated action sequences are checked against domain schemas and validated with VAL, separating plan validity from simple answer matching.\
+  [Paper](https://arxiv.org/abs/2612.25471)\
+  *Scope and release note: Evaluates reasoning in existing PDDL transition systems rather than learning or synthesizing those systems. Corpus searches do not rule out indirect exposure through related puzzles. No paper-specific implementation destination was verified.*
+
 - **[2026-12-14] An Interactive Simulation Benchmark for Sequential Diagnosis of Engineered Systems** — `Benchmark`\
   Evaluates sequential diagnosis and repair through programmatically instantiated engineered systems, injected faults, and costed interventions whose observations and restored functions are computed by simulation.\
   [Paper](https://arxiv.org/abs/2612.22815)\
@@ -2841,6 +2874,11 @@ These works are included for their explicit transition representations and verif
   [Paper](https://arxiv.org/abs/2606.29700) · [Repository](https://github.com/ibasicplan/NL-PDDL-Bench)\
   *Scope and release note: Evaluation and repair source plus a 1,000-instance test archive are available; the full dataset, fine-tuned weights, and complete training configurations remain pending. The task generates problem states and goals, not domain dynamics.*
 
+- **[2026-06-16] GameCraft-Bench: Can Agents Build Playable Games End-to-End in a Real Game Engine?** — `Benchmark`\
+  Tests complete Godot game construction across 140 tasks, requiring both an executable project and replayable player inputs. Evaluation launches the game, records its responses, and scores mechanics, content, and presentation against task-specific rubrics.\
+  [Paper](https://arxiv.org/abs/2606.17861) · [Project](https://tongxuluo.github.io/gamecraft-bench-website/) · [Repository](https://github.com/FreedomIntelligence/gamecraft-bench)\
+  *Scope and release note: Evaluates generated interactive worlds, including rules and state management, rather than isolated code snippets. Tasks and replay/evaluation source are available; Godot, display/recording tools, the agent harness, and model services are required. The author-linked repository redirects to this organization.*
+
 - **[2026-06-12] SIMMER: Benchmarking Latent Failures in LLM Executable Planning with a World Model** — `Benchmark`\
   Executes household plans against curated action and object rules, tracking both immediate precondition violations and delayed, potentially irreversible failures; evaluates counterfactual state reasoning against the supplied kitchen model.\
   [Paper](https://arxiv.org/abs/2606.14574) · [Repository](https://github.com/psunlpgroup/SIMMER)
@@ -2871,6 +2909,11 @@ These works are included for their explicit transition representations and verif
 - **[2026-02-09] VisPhyWorld: Probing Physical Reasoning via Code-Driven Video Reconstruction** — `Benchmark`\
   Requires models to reconstruct observed physical scenes as executable simulation programs, then evaluates rendered appearance and motion across physics and graphics backends; VisPhyBench exposes inferred mechanisms rather than relying only on verbal answers.\
   [Paper](https://arxiv.org/abs/2602.13294) · [Project](https://tiger-ai-lab.github.io/VisPhyWorld/) · [Repository](https://github.com/TIGER-AI-Lab/VisPhyWorld)
+
+- **[2026-01-29] World of Workflows: A Benchmark for Bringing World Models to Enterprise Systems** — `Benchmark`\
+  Evaluates action prediction, database-state changes, and constrained task execution in a ServiceNow environment with cascading business rules and workflows. Table audits expose transition consequences that ordinary tool responses can hide.\
+  [Paper](https://arxiv.org/abs/2601.22130) · [Repository](https://github.com/Skyfall-Research/world-of-workflows)\
+  *Scope and release note: The executable enterprise rules are supplied, not learned by the benchmark. Setup and evaluation source plus stored trajectories are available; live runs require a ServiceNow developer instance, credentials, and model access. Paper and repository workflow totals differ, so no combined total is asserted.*
 
 - **[2025-10-16] Compositional Machine Design as Program Synthesis with LLMs** — `Benchmark` · **BesiegeField**\
   Evaluates programs that assemble and actuate mechanical components, compiles them into simulated machines, and returns physical rollout rewards and state feedback for iterative design or reinforcement learning.\
@@ -3161,6 +3204,11 @@ Also see **CWMB** in the GIF-MCTS paper, **CombatStateBench** in Programmable Wo
   Compiles event graphs into coordinated actor actions in a scripted game engine, retaining object state, temporal constraints, and frame-aligned annotations. A language-model director builds graphs through operations checked by the same state backend. This supplies executable video-generation and data infrastructure using an existing engine, not learned physical dynamics.\
   [Paper](https://arxiv.org/abs/2607.12231)
 
+- **[2026-07-04] ProxyUp: Training-Free Proxy-Conditioned Video Generation for Controllable Dynamics** — `Perspective`\
+  Transfers motion from coarse simulation or recorded proxies into generated video by preserving selected proxy latents, adding noise to regions being regenerated, and relaxing the combined latent before sampling. Its simulation subset uses authored Blender dynamics.\
+  [Paper](https://arxiv.org/abs/2607.03732) · [Project](https://zanue.github.io/proxyup/) · [Repository](https://github.com/Zanue/ProxyUp)\
+  *Scope and release note: Included as rendering infrastructure for externally supplied dynamics; it does not identify transition rules. Inference source, configurations, and proxy examples are available, with external Wan2.2 weights and dependencies required.*
+
 - **[2026-06-10] Agentic Environment Engineering for Large Language Models: A Survey of Environment Modeling, Synthesis, Evaluation, and Application** — `Perspective`\
   Surveys environment modeling, synthesis, evaluation, and co-evolution, distinguishing explicit code- and rule-driven transition systems from neural simulators and reviewing how generated environments are validated.\
   [Paper](https://arxiv.org/abs/2606.12191)\
@@ -3199,6 +3247,16 @@ Also see **CWMB** in the GIF-MCTS paper, **CombatStateBench** in Programmable Wo
   Conditions video generation on coarse simulation or game renders that specify scene layout, camera motion, and crowd trajectories, while learning appearance and finer visual motion from real footage.\
   [Paper](https://arxiv.org/abs/2601.22301) · [Project](https://gonzalognogales.github.io/coarse2real/) · [Inference repository](https://github.com/GonzaloGNogales/coarse2real/)\
   *Scope and release note: Inference source is available; the model inventory is manually gated and external Wan2.1 and DINOv3 assets are required. The method is non-autoregressive, with interactive real-time rendering left for future work.*
+
+- **[2025-12-18] FrameDiffuser: G-Buffer-Conditioned Diffusion for Neural Forward Frame Rendering** — `Perspective`\
+  Renders successive Unreal Engine frames from geometry and material buffers while conditioning on the previous generated frame. Separate structural and temporal controls support scene edits while the engine retains responsibility for geometry and interaction.\
+  [Paper](https://arxiv.org/abs/2512.16670) · [Project](https://framediffuser.jdihlmann.com/)\
+  *Scope and release note: Environment-specific neural rendering, not learned world dynamics. The paper reports roughly one frame per second on its consumer-hardware setup; real-time operation remains future work. The project provides demonstrations, but no paper-specific implementation destination was verified.*
+
+- **[2025-09-25] ControlHair: Synergizing Physics Simulator and Video Diffusion for Controllable Dynamic Hair Rendering** — `Perspective`\
+  Runs a physics simulator to produce hair motion, extracts strand-orientation and pose controls, and conditions video diffusion on those controls and a reference appearance. Users alter simulated forces and material settings upstream of rendering.\
+  [Paper](https://arxiv.org/abs/2509.21541) · [Project](https://linwk20.github.io/controlhair-web/) · [Repository](https://github.com/MTLab/ControlHair)\
+  *Scope and release note: The simulator supplies dynamics. Inference, training, and simulation-wrapper source is available, but the README marks the ControlHair checkpoint and dataset private; the optional physics workflow has additional restricted assets. The current title differs from v1; September 25, 2025 remains its first-submission date.*
 
 - **[2025-03-22] LLMs as Planning Formalizers: A Survey for Leveraging Large Language Models to Construct Automated Planning Models** — `Perspective`\
   Reviews language models that construct and refine planning specifications, separating problem formulation, action-domain modeling, and hybrid workflows with planner or execution feedback.\

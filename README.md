@@ -13,9 +13,9 @@
 
 </div>
 
-**675 papers** and **22 project releases**.
+**687 papers** and **22 project releases**.
 
-**Last literature search: December 23, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
+**Last literature search: December 24, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
 
 ## Contents
 
@@ -932,6 +932,36 @@ Official projects connected to code-defined worlds, including projects without a
 
 These papers construct executable environments; their goals differ from identifying unknown transition dynamics through interaction.
 
+- **[2026-12-22] World Before Pixels: Agentic Physical Simulation for Text-to-Video Synthesis** — `Construction`\
+  Constructs a typed scene program for geometry, materials, actuators, and simulation settings, compiles it to physics backends, and revises it using rollout checks. Accepted trajectories supply aligned depth, contour, and material controls for video synthesis.\
+  [Paper](https://arxiv.org/abs/2612.37228) · [Project](https://generative-physics.github.io/world-before-pixels/)\
+  *Scope and release note: Existing solvers supply dynamics; the agent constructs and repairs their executable world specification. The project provides demonstrations and evaluation records, but no implementation destination was verified.*
+
+- **[2026-12-22] Simulate, Critique, Refine: VLM-Guided Physical Property Estimation for 3D Assets** — `Construction`\
+  Initializes physical parameters from asset images, runs selected probes in Genesis, and revises parameter slots from multiview simulation feedback. Probe-specific restrictions control which material values can change between rollouts.\
+  [Paper](https://arxiv.org/abs/2612.36639)\
+  *Scope and release note: Calibrates a supplied simulator with fixed geometry rather than synthesizing physical laws. The reported SOPHY evaluation holds contact friction fixed; no paper-specific implementation destination was verified.*
+
+- **[2026-12-22] Multi-Domain Scenario Specification and Simulation** — `Construction`\
+  Defines CommanDSL scenarios with typed agents, spatial relations, and composed actions. Command binds them to simulator assets, executes coordinated motion, and checks resulting traces with Boolean and quantitative monitors.\
+  [Paper](https://arxiv.org/abs/2612.36544)\
+  *Scope and release note: Builds and validates scenarios over existing simulators and planners; it does not identify unknown transition laws. No author-linked implementation destination was verified.*
+
+- **[2026-12-22] Code as Memory: Succinct World Modeling for Long-Horizon Video Generation** — `Construction`\
+  Maintains scene structure in an executable Blender Python script, renders camera-conditioned proxies, and writes newly generated content back into the script. A separate stage holds the completed scene fixed for repeated video rendering.\
+  [Paper](https://arxiv.org/abs/2612.36366)\
+  *Scope and release note: The evaluation concerns static-scene memory and revisits, with an explicit world-program/rendering loop rather than learned physical dynamics. Online construction means incremental updates, not real-time execution; no official implementation destination was verified.*
+
+- **[2026-12-21] CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation** — `Construction`\
+  Writes scene-building code from robot observations, calibrates physical parameters against recorded interactions when available, and renders new simulator rollouts as multiview video. A fixed robot policy carries its simulation trial record into real execution.\
+  [Paper](https://arxiv.org/abs/2612.34071) · [Project](https://cyw-3d.github.io/projects/CoSiT/) · [Demonstrations and results](https://github.com/cyw-3d/CoSiT)\
+  *Scope and release note: Existing physics engines execute interactions. The linked repository supplies demonstration manifests, result tables, and evaluation settings; a scene-construction, simulator, or renderer implementation release was not verified.*
+
+- **[2026-12-20] ScenePress: Fast, Low-Cost, Simulation-Ready Indoor Worlds from Lightweight LLMs** — `Construction`\
+  Compiles language-authored object relations into indoor layouts and returns source-localized placement repairs. Parameterized PartKit programs jointly construct geometry, collision surfaces, joints, and supports for interactive robot simulation.\
+  [Paper](https://arxiv.org/abs/2612.33100)\
+  *Scope and release note: Constructs engine-ready scenes and articulated assets rather than learning transition laws. The paper-linked repository returned HTTP 404 during verification, so only the paper is linked.*
+
 - **[2026-12-19] VibeArena: Self-Evolving Executable Worlds for Embodied Agents** — `Construction`\
   Builds a shared world program connecting scene layout, articulated objects, physical properties, operations, and task checks. Genesis execution identifies construction failures; accepted repairs and builds become reusable rules, templates, and inspection policies.\
   [Paper](https://arxiv.org/abs/2612.32424)\
@@ -1331,6 +1361,11 @@ These papers construct executable environments; their goals differ from identify
   Builds editable objects and scenes from visual observations, varies them into task-compatible digital cousins, and checks their interactions before coordinating simulated policy development. Blender programs define geometry and articulation; physical parameters are refined using rollout evidence.\
   [Paper](https://arxiv.org/abs/2611.31098) · [Project](https://real2worlds2real.github.io/) · [Repository](https://github.com/real2worlds2real/real2worlds2real)\
   *Scope and release note: PhysX and Newton supply the solvers. Reconstruction, policy, and integration source is available, but task-specific backends and real-robot workers are not all bundled; simulator dependencies and model access are external. No deployment or real-world transfer was reproduced.*
+
+- **[2026-11-23] GameCrafter: An Agentic Framework for Multi-Gameplay Game World Generation** — `Construction`\
+  Coordinates asset and gameplay production through a shared specification and dependency graph, assembling exploration and combat in one Unreal runtime. Visual review and playtests guide localized repairs, while the same world yields synchronized observation buffers.\
+  [Paper](https://arxiv.org/abs/2612.31544) · [Project](https://teawhite.cn/GameCrafter/)\
+  *Scope and release note: The arXiv v1 history and citation metadata report November 23 despite the 2612 identifier. The project provides demonstrations; its Code, Checkpoints, and Dataset buttons return to the project page rather than verified releases.*
 
 - **[2026-11-22] GameAnything: From Any Inspirations to Playable Game Worlds** — `Construction`\
   Adapts multimodal references into executable game modifications, using independent playtesting, recorded development state, and reusable lessons to revise mechanics and events while checking preservation of existing behavior.\
@@ -1848,6 +1883,16 @@ These papers construct executable environments; their goals differ from identify
 
 These works are included for their explicit transition representations and verification or planning interfaces, not because all of them synthesize general-purpose simulators.
 
+- **[2026-12-22] Experts, Generalists, or Distillation? Reinforcement Learning Post-Training Recipes for Planning** — `Related`\
+  Compares domain-specific reinforcement learning, joint training, and distillation for producing plans from supplied PDDL domains and problems. Executable plan validation supplies binary rewards and checks transfer to larger tasks and unseen domains.\
+  [Paper](https://arxiv.org/abs/2612.36734)\
+  *Scope and release note: Uses known symbolic transition rules rather than learning a world model. Linked planning benchmarks and training libraries are dependencies; no paper-specific implementation release was verified.*
+
+- **[2026-12-22] Neuro-Symbolic LLM Agents for Social Deduction Games: Belief Tracking under Deception** — `Related`\
+  Combines language-model opponent likelihoods with exact symbolic beliefs over hidden roles and one-step belief-space planning. Recurring-player profiles update across games while known rules determine legal actions and state progression.\
+  [Paper](https://arxiv.org/abs/2612.36094)\
+  *Scope and release note: Uses a supplied game model and an approximate fixed-opponent POMDP formulation, not synthesized simulator rules. No official implementation destination was verified.*
+
 - **[2026-12-20] Learning to Decompose and Act: Landmark-Based Manager--Worker Policies for Generalized Planning at Scale** — `Related` · **Landmarker**\
   Extracts necessary intermediate facts from supplied PDDL domains and trains separate relational policies to choose these subgoals and execute their primitive actions. Symbolic preconditions and goal checks constrain autoregressive action selection across larger task instances.\
   [Paper](https://arxiv.org/abs/2612.33585)\
@@ -2336,6 +2381,11 @@ These works are included for their explicit transition representations and verif
   *Scope and release note: The PDDL variant enumerates observed transitions rather than learning generalized action rules; the neural variant uses an implicit successor model. The reported v1 is April 29, 2017, despite the May identifier.*
 
 ## Benchmarks and evaluation
+
+- **[2026-12-22] Body-of-Thought: Benchmarking Agentic Programming with Whole-body Physical Reasoning** — `Benchmark`\
+  Evaluates coding agents on supplied humanoid worlds with controlled access to simulator source, motion abstractions, and controller-training tools. Its hardware loop uses observed failures to modify simulation disturbances and revise executable skills before redeployment.\
+  [Paper](https://arxiv.org/abs/2612.37604) · [Project](https://jaraxxus-me.github.io/BoTBench/)\
+  *Scope and release note: BoTBench defines 20 task domains, with preliminary simulation results on eight. BoTSys explicitly refines simulation as well as policy code; the project page does not establish a released benchmark or deployment implementation.*
 
 - **[2026-12-21] GRACE-Bench: Can Coding Agents Make Game Systems Work Together?** — `Benchmark`\
   Evaluates repairs and extensions to Godot games with runtime checks of mechanics and cross-system behavior. Probes drive shared world state through spawning, movement, resource, and lifecycle events to expose failures that isolated mechanism checks miss.\
@@ -3018,6 +3068,11 @@ Also see **CWMB** in the GIF-MCTS paper, **CombatStateBench** in Programmable Wo
 
 ## Adjacent renderers, perspectives, and data engines
 
+- **[2026-12-22] VoxelMem: video generation with 4D voxel control and memory** — `Perspective`\
+  Uses moving voxels to guide video layout and retrieve local appearance and earlier frames. Its simulation and streaming-game applications convert PyBullet trajectories or agent-authored Three.js game state into voxel controls for rendering.\
+  [Paper](https://arxiv.org/abs/2612.36479) · [Project](https://bestzzhang.github.io/VAM/)\
+  *Scope and release note: Included for the explicit simulator and executable-game interfaces in Appendix A.6; upstream systems supply dynamics. The project shows demonstrations but its Code link has no implementation destination.*
+
 - **[2026-12-21] Scaling Robotic Problem Solving Agents through RL in Programmable Physical Worlds** — `Perspective` · **PRIME**\
   Uses coding agents and human review to author procedural MuJoCo environments whose programs sample scenes, specify tasks, and check success. These executable worlds supply outcome rewards for training a robot agent that writes measurement and control programs.\
   [Paper](https://arxiv.org/abs/2612.33800) · [Project](https://umass-embodied-agi.github.io/PRIME/) · [Inference repository](https://github.com/UMass-Embodied-AGI/PRIME) · [Model](https://huggingface.co/zhouqh/PRIME-27B)\
@@ -3027,6 +3082,11 @@ Also see **CWMB** in the GIF-MCTS paper, **CombatStateBench** in Programmable Wo
   Provides a shared interface for agent-authored simulation scenes, physics checks, rendering, and robot workflows. Scene repair preserves mobility and collision constraints, while declarative task predicates evaluate live trajectories or replayed logs.\
   [Paper](https://arxiv.org/abs/2612.34431)\
   *Scope and release note: Infrastructure composes existing physics engines rather than learning transition laws. The paper-linked repository returned HTTP 404; no public implementation release is advertised here.*
+
+- **[2026-12-21] RenderWeave: Toward Texture-Free Games through Object-Centric Neural Rendering** — `Perspective`\
+  Renders engine depth and object-ID buffers using separately assigned appearance references, routing reference features to the corresponding objects. An Unreal benchmark tests object fidelity and selective appearance changes against shared scene structure.\
+  [Paper](https://arxiv.org/abs/2612.35623)\
+  *Scope and release note: Rendering infrastructure for engine-defined worlds, not learned executable dynamics. No paper-specific implementation or benchmark-download destination was verified.*
 
 - **[2026-12-20] Code2Anything: Agent Harness and World Model Co-Evolution** — `Perspective`\
   Organizes research on joint revision of executable world models and the procedures agents use to observe, plan, and gather feedback. Distinguishes what systems retain and proposes matched evaluations that separate world-model changes from agent-procedure changes.\

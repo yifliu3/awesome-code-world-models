@@ -13,9 +13,9 @@
 
 </div>
 
-**712 papers** and **22 project releases**.
+**714 papers** and **23 project releases**.
 
-**Last literature search: December 26, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
+**Last literature search: December 27, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
 
 ## Contents
 
@@ -79,6 +79,7 @@ Official projects connected to code-defined worlds, including projects without a
 
 | Project | Organization | Verified on | Official resources | Release status |
 | :--- | :--- | :--- | :--- | :--- |
+| **CodeWM-RL: Training a Small Language Model to Write Executable World Models from Verifier Feedback** | HKBU Knowledge Computation Lab | 2026-12-27 | [Repository](https://github.com/HKBU-KnowComp/CodeWM-RL) · [LoRA adapters](https://huggingface.co/HKBU-KnowComp/CodeWM-RL) · [Data and evaluation logs](https://huggingface.co/datasets/HKBU-KnowComp/CodeWM-RL) | Synthesis, replay verification, training, planning, and evaluation source plus adapter/data file listings are available. Requires separate base models and dependencies; closed-model traces and frontier-distilled adapters are omitted. The dataset viewer reports a schema error, although file listings are accessible. No standalone arXiv paper or end-to-end reproduction verified. |
 | **World2Code (formerly inverseCWM)** | Westlake AGI Lab and Zhejiang University | 2026-12-26 | [Project](https://kevinwang363.github.io/World2Code/) · [Demo repository](https://github.com/Westlake-AGI-Lab/World2Code) · [Runtime source](https://github.com/Westlake-AGI-Lab/World2Code/tree/main/runtime) | Six browser worlds, live-control runtimes, proxy recordings, and rendering prompts are available. Full agent source is coming soon; rendered comparison films remain prerecorded. The former project page directs here, and the old repository is unavailable. The associated paper has a December 24, 2026 arXiv v1; no reconstruction pipeline or demo was executed. |
 | **StreamRender-H3** | NVIDIA | 2026-12-25 | [Project](https://nvlabs.github.io/Sana/Sol-Engine/StreamRender-H3/) · [Runtime source](https://github.com/NVlabs/Sana/tree/sol-engine/models/streamrender_h3) · [Model assets](https://huggingface.co/Efficient-Large-Model/StreamRender-H3) | Engine, streaming runtime, causal decoder, and deployment source plus model-file listings are available. The default deployment uses eight GPUs and requires substantial model assets and compatible CUDA kernels. The associated paper is now listed under adjacent renderers; arXiv v1 is December 23, 2026. No deployment was reproduced. |
 | **CWM-MemBench** | langzirui3-sys | 2026-12-23 | [Repository](https://github.com/langzirui3-sys/CWM-MemBench) · [Evaluation source](https://github.com/langzirui3-sys/CWM-MemBench/tree/main/v1) · [Renderer-independent contract](https://github.com/langzirui3-sys/CWM-MemBench/blob/main/v3/DATA_CONTRACT_V3.md) | Scoring code, protocol manifests, scene-construction scripts, adapters, and tests are available. Original videos, depth/mask assets, and model weights are omitted; evaluation requires external assets and scorer dependencies. Diagnostic revisit scores use first-visit references rather than external real-world truth. No standalone paper or end-to-end reproduction verified. |
@@ -101,6 +102,8 @@ Official projects connected to code-defined worlds, including projects without a
 | **Code Video Model** | Microsoft Research | 2026-11-10 | [Project](https://code-video-model.github.io/) · [Repository](https://github.com/code-video-model/CodeVideoModel) · [Technical report](https://code-video-model.github.io/tech_report.pdf) · [Benchmark](https://huggingface.co/datasets/code-video-model/CodeVideoBench) | Scene-generation and rendering source, examples, and benchmark cases are available; requires external model services and MiniMax-H3 weights. No arXiv first-submission date verified; tracked as a project release. |
 | **World Model Planning Reliability (WCTR)** | Zhijing Wu | 2026-11-10 | [Repository](https://github.com/ZhijingWu/world-model-planning-reliability) · [Technical note](https://raw.githubusercontent.com/ZhijingWu/world-model-planning-reliability/main/note/Zhijing_Wu_World_Model_Planning_Note_Final.pdf) | Runtime source, an illustrative example, tests, and retained study records are available. Branch isolation covers restricted Python state operations, not arbitrary side effects; no standalone arXiv paper verified. |
 | **Streaming Code World Model** | Tingting Liao and Guangyi Liu | 2026-10-28 | [Repository](https://github.com/TingtingLiao/streaming-code-world-model) · [Models](https://huggingface.co/Luffuly/streaming-code-world-model) | Training/evaluation source and streaming LoRA checkpoints are available; requires the upstream CWM runtime and base weights. The documented configuration is not real time. No standalone paper verified. |
+
+**CodeWM-RL** trains small language models to synthesize separate Python state-transition and reward/termination programs from exploration logs. Replay rewards balance action and state-change groups, while a planner executes the combined model; state synthesis uses a reinforcement-trained adapter and outcome synthesis retains a supervised adapter.
 
 **CWM-MemBench** evaluates persistence of rendered code worlds across revisits, object transport, and off-screen state edits. Its diagnostic track checks identity retention and old-location ghosting against locked first-visit references; its separate photoreal track requires external ground-truth RGB. The lightweight release supplies evaluation machinery rather than complete benchmark assets.
 
@@ -1968,6 +1971,11 @@ These works are included for their explicit transition representations and verif
   [Paper](https://arxiv.org/abs/2612.32773)\
   *Scope and release note: The explicit rule base models task-level transitions; neural adapters compile ways of acting. No paper-specific implementation destination was verified.*
 
+- **[2026-12-18] Learning-Guided Formal Abstractions for Policy Synthesis in Stochastic Systems** — `Related`\
+  Uses reinforcement-learning rollouts to select a sparse region of state-action space, constructs a finite set-valued transition model through reachability bounds, and synthesizes a policy with a conservative reach-avoid probability bound.\
+  [Paper](https://arxiv.org/abs/2612.29810) · [Repository](https://github.com/tbadings/LGA)\
+  *Scope and release note: Builds a symbolic abstraction of supplied stochastic dynamics rather than discovering their laws. Abstraction, planning, benchmark, and experiment source are available with pinned dependencies; no results were reproduced.*
+
 - **[2026-12-17] MosaicPFN: Behavioral Operator Tables for Agent World Modeling** — `Related`\
   Infers missing rows of finite-state transition and observation tables from partial interaction traces, separating reusable object rules from the graph that connects objects and testing transfer of inferred tables between layouts.\
   [Paper](https://arxiv.org/abs/2612.28765)\
@@ -1982,6 +1990,11 @@ These works are included for their explicit transition representations and verif
   Learns PDDL action models from observed state-action trajectories and uses their preconditions and effects to guide and validate LLM-synthesized planning programs across new instances of the same domain.\
   [Paper](https://arxiv.org/abs/2612.28069)\
   *Scope and release note: Compares symbolic action-model learners with LLM-written domains and trajectory-only prompting; it does not introduce a physical simulator. No official paper-specific implementation destination was verified.*
+
+- **[2026-12-17] The Verified Limit Order Book: Formal Proofs, Near-Zero Extraction Tax, and Asynchronous Shells for Market Simulation** — `Related`\
+  Specifies order-book state and message-driven queue transitions in Rocq, proves preservation and trace-refinement properties, and extracts an OCaml replay engine for market backtesting.\
+  [Paper](https://arxiv.org/abs/2612.29770) · [Repository](https://github.com/firoozye/verified_market_simulator)\
+  *Scope and release note: A supplied executable market model, not learned trading dynamics; exchange matching arrives through the historical feed, and the orchestration shell lies outside the proof boundary. Source and proof scripts require Rocq/OCaml tooling and separately obtained market data. The current title corrects v1's “New-Zero” to “Near-Zero”; December 22 is v2, not a new paper.*
 
 - **[2026-12-14] Non-Deterministic Planning with Axioms** — `Related`\
   Extends a nondeterministic planner to evaluate derived-state axioms and conditional action outcomes, with game and planning domains that test the resulting symbolic policy representation.\

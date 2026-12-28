@@ -13,9 +13,9 @@
 
 </div>
 
-**714 papers** and **23 project releases**.
+**723 papers** and **24 project releases**.
 
-**Last literature search: December 27, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
+**Last literature search: December 28, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
 
 ## Contents
 
@@ -79,6 +79,7 @@ Official projects connected to code-defined worlds, including projects without a
 
 | Project | Organization | Verified on | Official resources | Release status |
 | :--- | :--- | :--- | :--- | :--- |
+| **AeroWorld-Agent** | FishBall30 | 2026-12-28 | [Repository](https://github.com/FishBall30/AeroWorld-Agent) · [Rule synthesis](https://github.com/FishBall30/AeroWorld-Agent/blob/main/agents/agent2_synthesizer.py) · [Predictive scheduler](https://github.com/FishBall30/AeroWorld-Agent/blob/main/downstream_mpc/wm_mpc_controller.py) | Synthetic aerial-network simulator, constrained rule synthesis, bounded Z3 checks, rollout planning, tests, and desktop source are available. CPU examples have installation instructions; optional neural training requires separate weights and GPU dependencies. Verification covers declared local abstractions, not complete network behavior or real deployments. No standalone arXiv paper or end-to-end run verified. |
 | **CodeWM-RL: Training a Small Language Model to Write Executable World Models from Verifier Feedback** | HKBU Knowledge Computation Lab | 2026-12-27 | [Repository](https://github.com/HKBU-KnowComp/CodeWM-RL) · [LoRA adapters](https://huggingface.co/HKBU-KnowComp/CodeWM-RL) · [Data and evaluation logs](https://huggingface.co/datasets/HKBU-KnowComp/CodeWM-RL) | Synthesis, replay verification, training, planning, and evaluation source plus adapter/data file listings are available. Requires separate base models and dependencies; closed-model traces and frontier-distilled adapters are omitted. The dataset viewer reports a schema error, although file listings are accessible. No standalone arXiv paper or end-to-end reproduction verified. |
 | **World2Code (formerly inverseCWM)** | Westlake AGI Lab and Zhejiang University | 2026-12-26 | [Project](https://kevinwang363.github.io/World2Code/) · [Demo repository](https://github.com/Westlake-AGI-Lab/World2Code) · [Runtime source](https://github.com/Westlake-AGI-Lab/World2Code/tree/main/runtime) | Six browser worlds, live-control runtimes, proxy recordings, and rendering prompts are available. Full agent source is coming soon; rendered comparison films remain prerecorded. The former project page directs here, and the old repository is unavailable. The associated paper has a December 24, 2026 arXiv v1; no reconstruction pipeline or demo was executed. |
 | **StreamRender-H3** | NVIDIA | 2026-12-25 | [Project](https://nvlabs.github.io/Sana/Sol-Engine/StreamRender-H3/) · [Runtime source](https://github.com/NVlabs/Sana/tree/sol-engine/models/streamrender_h3) · [Model assets](https://huggingface.co/Efficient-Large-Model/StreamRender-H3) | Engine, streaming runtime, causal decoder, and deployment source plus model-file listings are available. The default deployment uses eight GPUs and requires substantial model assets and compatible CUDA kernels. The associated paper is now listed under adjacent renderers; arXiv v1 is December 23, 2026. No deployment was reproduced. |
@@ -1005,6 +1006,11 @@ These papers construct executable environments; their goals differ from identify
   [Paper](https://arxiv.org/abs/2612.33100)\
   *Scope and release note: Constructs engine-ready scenes and articulated assets rather than learning transition laws. The paper-linked repository returned HTTP 404 during verification, so only the paper is linked.*
 
+- **[2026-12-20] Demo2Eval: From a Single Demonstration to Faithful Real-World Robot Policy Evaluation** — `Construction`\
+  Reconstructs calibrated layouts, interactive assets, and backgrounds from a robot demonstration, refines them through motion replay and contact diagnostics, and evaluates policies while physics continues during sensing and inference.\
+  [Paper](https://arxiv.org/abs/2612.33436) · [Project](https://sii-liulab.github.io/Demo2Eval/) · [Repository](https://github.com/SII-LiuLab/Demo2Eval) · [Demonstrations and scenes](https://huggingface.co/datasets/YiyangJin/Demo2Eval)\
+  *Scope and release note: Existing engines supply physics. Reconstruction, replay, refinement, and evaluation source are available; native runs require Isaac Sim/RoboDojo, robot assets, model services, and compatible GPUs. The released Method Engineer reuses registered tools rather than automatically generating and deploying tool code; full post-training demonstrations remain pending.*
+
 - **[2026-12-19] VibeArena: Self-Evolving Executable Worlds for Embodied Agents** — `Construction`\
   Builds a shared world program connecting scene layout, articulated objects, physical properties, operations, and task checks. Genesis execution identifies construction failures; accepted repairs and builds become reusable rules, templates, and inspection policies.\
   [Paper](https://arxiv.org/abs/2612.32424)\
@@ -1019,6 +1025,11 @@ These papers construct executable environments; their goals differ from identify
   Generates Unity scene layouts and C# interaction behaviors, exposes their object references and parameters as editable nodes, and compiles changes into the running scene with rollback for immediate failures.\
   [Paper](https://arxiv.org/abs/2612.30598) · [Project](https://setpiece-project.github.io/)\
   *Scope and release note: SetPiece studies interactive authoring, not dynamics identification. The reported user study is on desktop; headset studies are planned. The project-linked repository returned HTTP 404, so no accessible implementation is linked.*
+
+- **[2026-12-18] Mimic-Free Humanoid Loco-Manipulation via Agentic Reset Synthesis** — `Construction`\
+  Synthesizes reset programs that construct load-bearing robot–object configurations together with actuator targets and controller history. Simulation checks validate the resets, and coverage feedback directs revisions toward undersampled task regions.\
+  [Paper](https://arxiv.org/abs/2612.31359)\
+  *Scope and release note: ResetBot builds executable initial states for a supplied simulator rather than learning transition laws or generating motion demonstrations. A frozen controller supports subsequent policy exploration; no paper-specific implementation destination was verified.*
 
 - **[2026-12-17] Act, Observe, Evolve: Dynamics-Grounded Real2Sim2Real for Adaptive Deformable Manipulation** — `Construction`\
   Constructs deformable simulation assets from recorded interactions, fits shared material and contact parameters, and uses replay plus branched rehearsals to refine both the assets and executable manipulation skills.\
@@ -1996,6 +2007,11 @@ These works are included for their explicit transition representations and verif
   [Paper](https://arxiv.org/abs/2612.29770) · [Repository](https://github.com/firoozye/verified_market_simulator)\
   *Scope and release note: A supplied executable market model, not learned trading dynamics; exchange matching arrives through the historical feed, and the orchestration shell lies outside the proof boundary. Source and proof scripts require Rocq/OCaml tooling and separately obtained market data. The current title corrects v1's “New-Zero” to “Near-Zero”; December 22 is v2, not a new paper.*
 
+- **[2026-12-17] Admissible Over Winning: Rational Reactive Synthesis in Robotics** — `Related`\
+  Combines a supplied robot–environment game graph with a finite-trace task automaton, then synthesizes strategies that seek cooperation, preserve task feasibility, or retain a chance of success when guaranteed winning is impossible.\
+  [Paper](https://arxiv.org/abs/2612.29641)\
+  *Scope and release note: Plans over known symbolic transitions rather than learning world dynamics. A fixed-point construction is evaluated in gridworld and manipulation domains; no official implementation destination was verified.*
+
 - **[2026-12-14] Non-Deterministic Planning with Axioms** — `Related`\
   Extends a nondeterministic planner to evaluate derived-state axioms and conditional action outcomes, with game and planning domains that test the resulting symbolic policy representation.\
   [Paper](https://arxiv.org/abs/2612.23362)\
@@ -2353,6 +2369,11 @@ These works are included for their explicit transition representations and verif
   Combines candidate sampling with iterative refinement to generate PDDL domains usable by classical planners.  
   [Paper](https://arxiv.org/abs/2502.04728) · [Project](https://vmlpddl.github.io/) · [Repository](https://github.com/VMLPDDL/VML_PDDL)
 
+- **[2025-02-03] PDE-Controller: LLMs for Autoformalization and Reasoning of PDEs** — `Related`\
+  Translates natural-language heat and wave control problems into temporal-logic constraints, proposes intermediate subgoals, and generates Python programs that encode the supplied physical system for simulation and mixed-integer optimization.\
+  [Paper](https://arxiv.org/abs/2502.00963) · [Project](https://pde-controller.github.io/) · [Repository](https://github.com/delta-lab-ai/pde-controller)\
+  *Scope and release note: Uses known PDE dynamics rather than discovering physical laws. Training and evaluation source are available; utility evaluation additionally requires Gurobi and a separate legacy Python 2/Femformal environment. The June 2025 revision is not a new paper.*
+
 - **[2024-12-31] From Pixels to Predicates: Learning Symbolic World Models via Pretrained Vision-Language Models** — `Related` · **pix2pred**\
   Proposes and evaluates visual predicates with a vision-language model, selects a compact predicate set while learning PDDL-style skill operators, and plans for new goals through the resulting abstract transition model.\
   [Paper](https://arxiv.org/abs/2501.00296)\
@@ -2489,6 +2510,11 @@ These works are included for their explicit transition representations and verif
   Asks coding agents to implement board-game state and rule engines from written specifications, then compares submitted and reference engines under identical action histories chosen to exercise interacting rules.\
   [Paper](https://arxiv.org/abs/2612.34655) · [Placeholder repository](https://github.com/NineAbyss/BG-100)\
   *Scope and release note: BG-100 evaluates executable environment rules, legal actions, turn progression, and outcomes rather than generic code correctness. The author-linked repository contains a coming-soon notice; no runnable benchmark release was verified.*
+
+- **[2026-12-21] Image-Space Physical Problem Solving** — `Benchmark`\
+  Tests image editors on paired physical puzzles by extracting added stroke geometry and executing it in the original simulated scene. Separate conditions compare intervention construction, physical choice, supplied-solution reproduction, and visual matching.\
+  [Paper](https://arxiv.org/abs/2612.35777)\
+  *Scope and release note: WISP-Physics uses fixed Pymunk worlds and goal predicates; it evaluates executable interventions rather than image similarity alone. Unreadable outputs and geometry-extraction errors limit the conclusions. No official benchmark release was verified.*
 
 - **[2026-12-20] Plan Length Is Not Difficulty: Matched Planning Tasks and Weisfeiler-Leman Limits for Learned Heuristics** — `Benchmark` · **Trident**\
   Generates matched STRIPS planning tasks with equal optimal plan lengths but different dependencies and dead ends. Replayed witness plans and landmark lower bounds certify length, allowing search difficulty and representation limits to be studied separately.\
@@ -3226,6 +3252,11 @@ Also see **CWMB** in the GIF-MCTS paper, **CombatStateBench** in Programmable Wo
   [Paper](https://arxiv.org/abs/2612.35623)\
   *Scope and release note: Rendering infrastructure for engine-defined worlds, not learned executable dynamics. No paper-specific implementation or benchmark-download destination was verified.*
 
+- **[2026-12-21] Motion Planning Before Pixel Synthesis in Image-to-Video Generation** — `Perspective`\
+  Builds ChainReaction-52K from parameterized scene programs executed in Genesis and rendered in Blender, then trains Augur to predict object motion before synthesizing video. Recorded trajectories support collision-outcome evaluation.\
+  [Paper](https://arxiv.org/abs/2612.34189) · [Repository](https://github.com/SJTU-DeepDeltaLab/Augur) · [Dataset](https://huggingface.co/datasets/deepdeltalab/ChainReaction-52K) · [Models](https://huggingface.co/deepdeltalab/Augur)\
+  *Scope and release note: Included for the executable simulation/data pipeline; Augur itself is a learned video model. Generation/training source, data-shard listings, and adapter files are available, requiring external base models, Genesis, Blender, and GPU resources. Release guides conflict with current code/weight availability; no end-to-end run was reproduced.*
+
 - **[2026-12-20] Code2Anything: Agent Harness and World Model Co-Evolution** — `Perspective`\
   Organizes research on joint revision of executable world models and the procedures agents use to observe, plan, and gather feedback. Distinguishes what systems retain and proposes matched evaluations that separate world-model changes from agent-procedure changes.\
   [Paper](https://arxiv.org/abs/2612.32888) · [Project](https://aigeeksgroup.github.io/Code2Anything/) · [Survey resources](https://github.com/AIGeeksGroup/Code2Anything)\
@@ -3235,6 +3266,11 @@ Also see **CWMB** in the GIF-MCTS paper, **CombatStateBench** in Programmable Wo
   Trains a streaming video renderer on paired real-video and estimated engine signals, accepting either geometry/material buffers or engine-rendered frames. Tests input fidelity on native Unreal output while leaving scene evolution to the upstream engine.\
   [Paper](https://arxiv.org/abs/2612.31579)\
   *Scope and release note: Directly connected rendering infrastructure, not executable-dynamics learning. No paper-specific project, implementation, or weight release was verified.*
+
+- **[2026-12-18] InterHarness: Agentic Synthesis of Diverse Dexterous Humanoid Loco-Manipulation** — `Perspective`\
+  Writes task programs that sample scene layouts, compose robot-native interaction skills, and check physical rollouts. Critiques become reusable measurements, and retained body–object trajectories are replayed in furnished scenes to generate aligned visual and action data.\
+  [Paper](https://arxiv.org/abs/2612.29980)\
+  *Scope and release note: An engine-verified data pipeline with executable scene sampling; MuJoCo and supplied trackers govern motion. Replaying verified contacts in new backgrounds does not resimulate arbitrary new interactions. No official implementation destination was verified.*
 
 - **[2026-12-17] Metamorphysics: A GPU Physics Engine for Real2Sim2Real Robotics** — `Perspective`\
   Uses coding agents to specialize dynamics, collision, and training kernels for a GPU physics engine, while calibrated scene snapshots support policy previews and comparison with observed robot motion.\
@@ -3460,6 +3496,11 @@ Also see **CWMB** in the GIF-MCTS paper, **CombatStateBench** in Programmable Wo
   Surveys agent runtimes around video generation, including hybrid designs where engines or written programs maintain world state, and distinguishes output revision from changes to models and improvement procedures.\
   [Paper](https://arxiv.org/abs/2610.40191) · [Project](https://agentic-videogen.github.io/)
 
+- **[2026-10-29] Assuring Learning-Enabled Cyber-Physical Systems with Foundation Models: A Neuro-Symbolic Agenda for Testing, Verification, and Runtime Assurance** — `Perspective`\
+  Proposes shared symbolic world representations, contracts, and domain-specific specifications as the basis for scenario generation, conformance testing, compositional verification, and runtime monitoring of physical systems.\
+  [Paper](https://arxiv.org/abs/2610.39547)\
+  *Scope and release note: A research agenda connecting structured world models to executable tests and verified synthesis, not a released world-model architecture or established system-wide guarantee. No paper-specific implementation destination was verified.*
+
 - **[2026-10-23] Tempo-Zero: Recursive Self-Play in Executable Worlds for Video Reasoning** — `Perspective`  
   Uses executable event worlds to generate videos with exact answers and evidence intervals, training a shared questioner–solver policy whose validated rule changes alter later self-play environments.  
   [Paper](https://arxiv.org/abs/2610.32433) · [Project](https://alchemist-jo.github.io/tempo-zero/)
@@ -3556,6 +3597,11 @@ Also see **CWMB** in the GIF-MCTS paper, **CombatStateBench** in Programmable Wo
   Reconstructs objects and scene motion from a template video, initializes a physical simulator, and uses simulated trajectories and pixel correspondences to guide video generation and texture-consistency refinement.\
   [Paper](https://arxiv.org/abs/2603.06408) · [Project](https://vcai.mpi-inf.mpg.de/projects/PSIVG/) · [Repository](https://github.com/MarkHershey/PSIVG)\
   *Scope and release note: Uses a supplied MPM simulator rather than synthesized laws. Reference pipeline source is available; the setup documents multiple environments, external checkpoints, Linux, and an H100 GPU. No full run was reproduced.*
+
+- **[2026-02-27] Foundation World Models for Agents that Learn, Verify, and Adapt Reliably Beyond Static Environments** — `Perspective`\
+  Proposes persistent world models that combine calibrated abstractions, formal rewards, and reusable dynamics programs. Its test-time loop generates formal environment models, checks them against specifications, and revises them using counterexamples and new interactions.\
+  [Paper](https://arxiv.org/abs/2602.23997)\
+  *Scope and release note: A research agenda: the proposed PRISM-model and verifier loop is not an implemented or independently validated foundation world model. No official implementation destination was verified.*
 
 - **[2026-01-29] Coarse-to-Real: Generative Rendering for Populated Dynamic Scenes** — `Perspective` · **C2R**\
   Conditions video generation on coarse simulation or game renders that specify scene layout, camera motion, and crowd trajectories, while learning appearance and finer visual motion from real footage.\

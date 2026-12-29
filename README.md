@@ -13,9 +13,9 @@
 
 </div>
 
-**723 papers** and **24 project releases**.
+**726 papers** and **24 project releases**.
 
-**Last literature search: December 28, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
+**Last literature search: December 29, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
 
 ## Contents
 
@@ -648,6 +648,11 @@ Official projects connected to code-defined worlds, including projects without a
   Extends a physics engine with synthesized Python programs for missing mechanisms, using Bayesian parameter and state inference, informative experiments, and failure-driven revision for robot planning.  
   [Paper](https://arxiv.org/abs/2609.35047) · [Project](https://basisresearch.github.io/empiric) · [Repository](https://github.com/BasisResearch/empiric)
 
+- **[2026-09-01] EvoSCM: Scientific Belief Revision Through Causal Model Evolution and Experimentation** — `Core`\
+  Maintains competing causal models, chooses experiments that distinguish their predictions, and revises mechanisms and parameters when observations disagree. In its physics experiments, the selected model becomes an executable Python law evaluated on held-out simulator cases.\
+  [Paper](https://arxiv.org/abs/2609.01526) · [Repository](https://github.com/evoscm/EvoSCM)\
+  *Scope and release note: Discovery, causal-model revision, evaluation, and transfer source are available for 11 N-body worlds, with Python dependencies and model-service access required. The inspected release does not establish runnable versions of the current paper's chemistry and biology experiments. September 1 is v1; December 7 is v3, not a new paper.*
+
 - **[2026-08-14] Twin: Playing an Unknown Game with a Test-Time Digital Twin** — `Core`  
   Constructs a game simulator at test time and repairs it using counterexamples, requiring replay consistency with observed transitions before acting.  
   [Paper](https://arxiv.org/abs/2608.14490) · [Repository](https://github.com/Alexyskoutnev/TWIN-ARC-AGI-3)
@@ -693,6 +698,11 @@ Official projects connected to code-defined worlds, including projects without a
 - **[2026-05-23] Distilling Game Code World Model Generation into Lightweight Large Language Models** — `Core`\
   Post-trains a small language model to implement game rules, legal actions, transitions, observations, and rewards in Python, using structural and rule-based checks as supervision and reinforcement-learning feedback.\
   [Paper](https://arxiv.org/abs/2605.24375)
+
+- **[2026-05-23] Learning Mental Models From Unreliable Evidence** — `Core`\
+  Uses Bayesian particle inference to maintain and revise executable key–box rules from noisy, partially observed interactions. A language model synthesizes Python predicates predicting whether a key opens a box, and their predictions guide further evidence gathering.\
+  [Paper](https://arxiv.org/abs/2605.24528)\
+  *Scope and release note: Models task-specific action outcomes rather than a general physical simulator. The current title replaces v1's “Hypothesis Generation and Inductive Inference in Children and Language Models”; the May 23 first submission is retained. No official implementation destination was verified.*
 
 - **[2026-05-16] Baba in Wonderland: Online Self-Supervised Dynamics Discovery for Executable World Models** — `Core` · **Alice**  
   Learns persistent executable transition rules from interaction in a game with misleading rule labels, using failed code revisions to organize preservation counterexamples and guide further exploration.  
@@ -2525,6 +2535,11 @@ These works are included for their explicit transition representations and verif
   Generates editable robot-task packages containing scene, physical mechanisms, controls, reset logic, and deterministic scoring code. Independent critics review the packages, which form RoboCha-40 and support versioned task edits and robot-agent evaluation.\
   [Paper](https://arxiv.org/abs/2612.33569) · [Project](https://ys-imtech.github.io/projects/EmbodiedStudio/) · [Repository](https://github.com/YS-IMTech/EmbodiedStudio) · [Benchmark packages](https://huggingface.co/datasets/ysmikey/RoboCha-40)\
   *Scope and release note: Uses Blender and Isaac Sim to construct executable tasks under supplied engine dynamics. Authoring/evaluation source and benchmark package listings are available; deployment requires a compatible Linux GPU host, simulator dependencies, downloaded assets, and model access.*
+
+- **[2026-12-20] W3B: Recreating Legacy Enterprise Software to Benchmark Web Agents** — `Benchmark`\
+  Synthesizes six legacy-style enterprise applications with database state, business logic, and interactive views, then refines them using automated checks. Successful workflows seed 165 tasks whose verifiers compare resulting application-state changes.\
+  [Paper](https://arxiv.org/abs/2612.33378)\
+  *Scope and release note: Evaluates agents in generated executable applications; fidelity to the original enterprise systems is not independently established. No official benchmark or implementation destination was verified.*
 
 - **[2026-12-18] Pirates of America: A Simulated Environment for Evaluating Agentic Systems in Conflict Scenarios** — `Benchmark`\
   Supplies a naval grid-world simulator with persistent resources, limited visibility, and ordered action resolution for evaluating single- and multi-agent planning. Candidate actions are checked on cloned states before commitment; trace-derived strategies test how agent procedures affect later play.\

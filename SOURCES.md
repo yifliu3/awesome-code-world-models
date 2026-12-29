@@ -2,8 +2,8 @@
 
 ## Snapshot
 
-- Search and verification date: **2026-12-28**.
-- Current collection: **723 distinct papers** (27 in the initial September 18 snapshot; 2 added September 25; 1 added September 28; 14 added October 9; 5 added October 12; 26 added October 28; 38 added November 10; 13 added November 11; 9 added November 12; 9 added November 13; 13 added November 14; 11 added November 15; 17 added November 16; 10 added November 17; 7 added November 18; 10 added November 19; 13 added November 20; 16 added November 21; 17 added November 22; 6 added November 23; 13 added November 24; 9 added November 25; 15 added November 26; 21 added November 27; 17 added November 28; 11 added November 29; 10 added November 30; 20 added December 1; 27 added December 2; 21 added December 3; 19 added December 4; 12 added December 5; 14 added December 6; 10 added December 7; 10 added December 8; 28 added December 9; 16 added December 10; 16 added December 11; 17 added December 15; 22 added December 16; 15 added December 17; 17 added December 18; 13 added December 19; 5 added December 20; 11 added December 21; 8 added December 22; 14 added December 23; 12 added December 24; 11 added December 25; 14 added December 26; 2 added December 27; 9 added December 28).
+- Search and verification date: **2026-12-29**.
+- Current collection: **726 distinct papers** (27 in the initial September 18 snapshot; 2 added September 25; 1 added September 28; 14 added October 9; 5 added October 12; 26 added October 28; 38 added November 10; 13 added November 11; 9 added November 12; 9 added November 13; 13 added November 14; 11 added November 15; 17 added November 16; 10 added November 17; 7 added November 18; 10 added November 19; 13 added November 20; 16 added November 21; 17 added November 22; 6 added November 23; 13 added November 24; 9 added November 25; 15 added November 26; 21 added November 27; 17 added November 28; 11 added November 29; 10 added November 30; 20 added December 1; 27 added December 2; 21 added December 3; 19 added December 4; 12 added December 5; 14 added December 6; 10 added December 7; 10 added December 8; 28 added December 9; 16 added December 10; 16 added December 11; 17 added December 15; 22 added December 16; 15 added December 17; 17 added December 18; 13 added December 19; 5 added December 20; 11 added December 21; 8 added December 22; 14 added December 23; 12 added December 24; 11 added December 25; 14 added December 26; 2 added December 27; 9 added December 28; 3 added December 29).
 - Separately tracked: **24 project releases** (2 added October 12; 1 added October 28; 2 added November 10; 1 added November 11; 1 added November 12; 1 added November 13; 1 added November 18; 1 added November 19; 1 added November 27; 2 added December 1; 1 added December 3; 1 added December 9; 1 added December 10; 1 added December 11; 1 added December 17; 1 added December 19; 1 added December 21; 1 added December 22; 1 added December 23; 1 added December 27; 1 added December 28). A verified paper is not required for these official resources.
 - Maintainer account: **yifliu3**.
 - Discovery seed: [Awesome-World-Models](https://github.com/knightnemo/Awesome-World-Models).
@@ -4868,6 +4868,92 @@ Supplemental checks matched all **19 audit-table titles and v1 dates** to the re
 Coverage is selective: finite search windows and title-filtered feeds are not an exhaustive survey or historical backfill. The successful keyword searches extend beyond the feed date window, but neither source establishes complete coverage through December 28. Existing entries were deduplicated rather than comprehensively reverified. Searches found no qualifying new GUI paper; accessible GUI release leads did not justify a new row. Resource discrepancies and the two resolved retrieval failures (SIMON HTML and the guessed PDE-Controller branch) are documented above.
 
 Only primary pages, metadata, documentation, file listings, selected source text, and one paper PDF were retrieved. No third-party research code, simulator, model service, solver, benchmark, browser demo, or training job was executed. No model weights, dataset shards, or container images were downloaded. Source and asset availability do not establish compatibility, scientific validity, independent reproduction, or peer review.
+
+## December 29, 2026 update
+
+This search adds **three previously unlisted papers**, bringing the collection to **726 papers and 24 project releases**. They are backfills first submitted on May 23, September 1, and December 20, 2026, not December 29 submissions. No new project-release row or upgrade is justified by the inspected resources. Existing identifiers, renamed versions, and revisions are not counted again.
+
+The runtime environment establishes **December 29, 2026, Asia/Shanghai (UTC+08:00)**; the search began at approximately 09:00 local time. README.md, CONTRIBUTING.md, the SOURCES snapshot and December 28 audit, the validator, existing paper identifiers/titles, release rows, and relevant prior screenings were inspected before editing. No applicable AGENTS.md was found in the repository or its ancestors. The initial `main` working tree was clean at `585fd2a`; fetching origin confirmed it matched origin/main.
+
+### Search coverage
+
+No general-web search connector was available. Direct HTTP retrieval supplied arXiv keyword searches, category feeds, abstract/full-text pages, GitHub repository searches, author projects, and selected official source files. All fourteen arXiv keyword searches returned usable HTTP 200 pages. Each used `searchtype=all`, `abstracts=show`, `order=-announced_date_first`, and `size=50`:
+
+| arXiv query | Results inspected / reported matches |
+| :--- | ---: |
+| `"world model" code` | 50 / 838 |
+| `"world model" executable` | 50 / 794 |
+| `"world model" programmatic` | 19 / 19 |
+| `"world model" symbolic` | 50 / 149 |
+| `"simulator synthesis"` | 7 / 7 |
+| `"GUI" "world model"` | 36 / 36 |
+| `"executable" "scene"` | 50 / 1,829 |
+| `"4D" "program"` | 50 / 113 |
+| `"generative rendering"` | 50 / 101 |
+| `"world" "program synthesis"` | 50 / 91 |
+| `"executable world" benchmark` | 13 / 13 |
+| `"dynamics" "program synthesis"` | 45 / 45 |
+| `"environment" "synthesis"` | 50 / 2,858 |
+| `"action model" "learning"` | 50 / 1,018 |
+
+These windows contain **570 result records and 525 distinct identifiers**. Titles and relevant abstracts were screened across code/executable/programmatic/symbolic worlds, synthesized dynamics and simulators, GUI environments, executable scenes/4D, benchmarks, and directly connected rendering. W3B came from the broader environment-synthesis search; the program-synthesis search supplied the older key–box inference paper. Broad queries also returned unrelated hardware, mathematical physics, policy synthesis, and latent/video models. Counts describe discovery coverage, not full-text review of every hit.
+
+The recent feeds for [cs.AI](https://arxiv.org/list/cs.AI/recent?skip=0&show=2000), [cs.CV](https://arxiv.org/list/cs.CV/recent?skip=0&show=2000), [cs.RO](https://arxiv.org/list/cs.RO/recent?skip=0&show=2000), [cs.LG](https://arxiv.org/list/cs.LG/recent?skip=0&show=2000), [cs.GR](https://arxiv.org/list/cs.GR/recent?skip=0&show=2000), [cs.CL](https://arxiv.org/list/cs.CL/recent?skip=0&show=2000), and [cs.LO](https://arxiv.org/list/cs.LO/recent?skip=0&show=2000) returned **1,608, 1,200, 583, 1,494, 52, 737, and 70 numbered records**, respectively: **5,744 category records and 4,220 distinct identifiers**, including cross-listings and replacements. Their displayed blocks remain **December 21–25**. Titles were filtered for relevant mechanisms, then compared with README identifiers and prior SOURCES screenings. This supplied EvoSCM, LLScenes, and PixWorld4D for detailed review; it does not establish coverage of every later submission or a full-abstract review of every feed entry.
+
+GitHub searches used `type=repositories`, `s=updated`, and `o=desc`; all returned usable pages:
+
+| Repository query | Results inspected / reported matches |
+| :--- | ---: |
+| `"code world model"` | 10 / 50 |
+| `"executable world"` | 10 / 36 |
+| `"symbolic world model"` | 10 / 32 |
+| `"GUI world model"` | 10 / 10 |
+| `"generative renderer"` | 6 / 6 |
+| `"simulator synthesis"` | 1 / 1 |
+| `"world model" "programmatic"` | 5 / 5 |
+| `"4D" "code" "world"` | 10 / 12 |
+
+Repository activity was a discovery cue, not a release date. Reading-list repositories were not used as verification sources. Detailed paper screening covered **eight papers: three additions and five exclusions/deferrals**. Each received a current exact-title and explicit v1-history check plus selected method inspection. The three additions also received version-specific v1 abstract checks.
+
+### Added papers and provenance
+
+| Paper | Verified arXiv v1 | Category, scope, and primary-source evidence |
+| :--- | :--- | :--- |
+| [W3B: Recreating Legacy Enterprise Software to Benchmark Web Agents](https://arxiv.org/abs/2612.33378) | 2026-12-20 | **Benchmark.** [Sections 2.1–2.2](https://arxiv.org/html/2612.33378v1) generate SQLite records, API business rules, authentication/input checks, and connected frontend views, then refine applications and derive task verifiers from successful workflows. This is executable application-environment construction and evaluation, not screenshot-only reconstruction. No paper-specific official implementation or benchmark destination was verified. |
+| [EvoSCM: Scientific Belief Revision Through Causal Model Evolution and Experimentation](https://arxiv.org/abs/2609.01526) | 2026-09-01 | **Core, learning executable dynamics.** [Appendices B.1–B.2 and C.1](https://arxiv.org/html/2609.01526v3) represent causal graphs, symbolic mechanisms, and parameters explicitly; the selected physics hypothesis is compiled into a Python law and tested in DiscoverPhysics. The paper links the [official repository](https://github.com/evoscm/EvoSCM). The [v1 abstract](https://arxiv.org/abs/2609.01526v1) verifies the same title and earlier physics-focused scope. September 28 and December 7 are revisions. |
+| [Learning Mental Models From Unreliable Evidence](https://arxiv.org/abs/2605.24528) | 2026-05-23 | **Core, learning executable dynamics.** [Section 2.3.2 and Appendix C](https://arxiv.org/html/2605.24528v4) synthesize `predict(key, box) -> bool` hypotheses, weight them against uncertain evidence, revise them through particle rejuvenation, and use them for information gathering. These predict external key–box interaction outcomes rather than program execution. No official implementation destination was verified. |
+
+The key–box paper was first submitted as **“Hypothesis Generation and Inductive Inference in Children and Language Models”**, confirmed on its [v1 abstract page](https://arxiv.org/abs/2605.24528v1). The README uses the exact current title while retaining the May 23 first submission. The December 1 v4 is not another paper. Its v1 abstract already describes executable hypotheses and sequential interaction; inclusion is not based on treating the renamed revision as a new work.
+
+### Official resources and release status
+
+- **EvoSCM — source available, with a narrower inspected release than the current paper.** The paper establishes author provenance for the repository. The [README](https://raw.githubusercontent.com/evoscm/EvoSCM/main/README.md), [discovery entry point](https://raw.githubusercontent.com/evoscm/EvoSCM/main/scripts/run_discovery.py), [release orchestration](https://raw.githubusercontent.com/evoscm/EvoSCM/main/ScienceAgent/scienceagent/release.py), [SCM pipeline](https://raw.githubusercontent.com/evoscm/EvoSCM/main/ScienceAgent/scienceagent/scm_pipeline.py), [evaluation source](https://raw.githubusercontent.com/evoscm/EvoSCM/main/ScienceAgent/scienceagent/evaluator.py), and [transfer script](https://raw.githubusercontent.com/evoscm/EvoSCM/main/scripts/run_transfer.py) establish discovery, revision, executable-law evaluation, and frozen-model transfer paths. The supported interface covers 11 N-body worlds. The [environment file](https://raw.githubusercontent.com/evoscm/EvoSCM/main/environment.yml) requires Python 3.11, numerical libraries, and model-client dependencies; live discovery and explanation judging require separate model services. No runnable chemistry/biology experiment path was established. The README's illustrative Yukawa trajectory mentions rounds 30 and 59 while the documented release defaults to 16 rounds; historical figures are not treated as a reproduced result of the current defaults. An initial guessed `scm.py` URL returned 404; the accessible `release.py` import identified the actual `scm_pipeline.py`, which returned 200. No unresolved retrieval failure underlies the README resource claims.
+- **Film World Model — existing paper and announcement.** The [author project](https://filmworldmodel.github.io/) links the already listed paper 2612.24488 and still says the code is undergoing internal approval. Its project-site repository is not another paper or a runnable construction release.
+- **RendererOS-Cache — unchanged announcement.** The [maintainer README](https://raw.githubusercontent.com/renderos-ai/rendereros-cache/main/README.md) still marks the technical paper, runtime package, and adapter weights coming soon. No release-table upgrade is made.
+- **Q-PAIR — excluded project lead.** The [author repository](https://github.com/kauroy1994/Q-PAIR) describes document-derived relation graphs, question-guided evidence acquisition, and cross-view joins for question answering. The released site, deterministic illustration, and aggregate-result analysis omit original model runs and document collections. Neither graph querying nor the symbolic-world-model label establishes executable environment transitions; no paper identity or arXiv v1 was verified.
+- **Project DarkSnail — deferred project lead.** The [maintainer repository](https://github.com/sneed-and-feed/projectdarksnail), [System-2 source](https://raw.githubusercontent.com/sneed-and-feed/projectdarksnail/main/darksnail/arc3_system2.py), and [synthetic curriculum](https://raw.githubusercontent.com/sneed-and-feed/projectdarksnail/main/darksnail/synthetic_pomdp_curriculum.py) expose fixed-DSL fluents, guards, operator deltas, and executable goal predicates checked against observed transitions. This is a relevant symbolic connection, but the inspected compiler produces goal-distance heuristics and the broader rollout stack includes learned latent components. No sufficiently clear standalone synthesized transition-model release was established in this inspection. Source availability is acknowledged without accepting broad performance/formal-proof claims or relabeling it as an official implementation of the papers it cites. No standalone arXiv identity/date was verified.
+
+### Screened borderline candidates
+
+Exact titles and first-submission dates below come from current arXiv abstract pages. Method sections support the scope decisions; a code repository or renderable representation alone does not establish this list's executable-world connection.
+
+| Candidate | Verified arXiv v1 | Decision and primary-source evidence |
+| :--- | :--- | :--- |
+| [Motion World Models for Robot Control](https://arxiv.org/abs/2612.41448) | 2026-12-24 | **Excluded from Core.** The [method](https://arxiv.org/html/2612.41448v1) jointly predicts RGB, pixel motion, and depth through video diffusion, with an action expert using its internal features. Explicit geometric outputs do not make the learned world representation an executable environment program. |
+| [LLScenes: A Dataset of High-Fidelity 3D Scenes Modeled Agentically from Real-World Scans](https://arxiv.org/abs/2612.34577) | 2026-12-21 | **Deferred from Construction.** [Sections 4–5](https://arxiv.org/html/2612.34577v1) describe editable Blender scenes and door pivots, but explicitly evaluate static geometry/appearance and leave collision shapes, mass, inertia, limits, and resistance to future users. The proposed simulation use is not an established executable-interaction contribution. |
+| [PixWorld4D: Unified Video Generation and 4D Reconstruction through Gaussian Transport](https://arxiv.org/abs/2612.34562) | 2026-12-21 | **Excluded from Construction.** [Section 3](https://arxiv.org/html/2612.34562v1) transports Gaussians using generated optical flow and depth for time/view reconstruction. No synthesized scene program, interaction rules, or simulator dynamics is established. Dynamic rendering alone is insufficient. |
+| [ForgeLM: a solver-grounded language model for steel frame design](https://arxiv.org/abs/2612.29850) | 2026-12-18 | **Excluded from Core.** [Sections 1–4](https://arxiv.org/html/2612.29850v1) use a learned checker to predict finite-element and building-code compliance reports while a supplied solver validates final designs. Here “code” concerns engineering provisions; the learned checker does not synthesize executable physical mechanisms. |
+| [Control-DINO: Feature Space Conditioning for Controllable Image-to-Video Diffusion](https://arxiv.org/abs/2604.01761) | 2026-04-02 | **Deferred from Perspective.** [Sections 3.3–4](https://arxiv.org/html/2604.01761v2) condition video generation on DINO features and reconstructed voxel geometry. The inspected video-from-3D experiments do not establish a direct upstream code-defined world or executable simulation connection. July 2 is v2, not a new paper. |
+
+### Validation and limitations
+
+`python3 scripts/check_readme.py` passed for **726 unique papers**, checking dates, newest-first ordering, counts, anchors, and local links. `git diff --check` passed. The complete README/SOURCES diff was reviewed for exact titles, first-submission dates, original summaries, category placement, resource provenance, release labels, and internal consistency.
+
+Supplemental checks matched all **eight audit-table titles and v1 dates** to retrieved primary metadata and explicit submission histories, and all three new README titles to current arXiv metadata. The version-specific v1 title change is documented above. All **723 previous paper blocks**, all **24 project-release rows**, and the earlier audit history are preserved. The cumulative paper-history count equals 726. All **39 distinct Markdown-linked external URLs in added lines** returned HTTP 200 with nonempty content in the final GET check. Availability alone does not establish provenance, compatibility, or reproduction.
+
+Coverage is selective: finite keyword/repository windows and filtered category titles are not an exhaustive survey or historical backfill. The feeds still end on December 25; neither feed nor keyword results establish complete coverage through December 29. Existing entries were deduplicated rather than comprehensively reverified. GUI coverage supplied the W3B benchmark backfill, but no new paper is added to the GUI category itself. No new renderer or standalone project-release row was justified.
+
+Only primary pages, metadata, documentation, file listings, and selected source text were retrieved. No third-party research code, simulator, benchmark, model service, browser demo, or training job was executed. No weights, dataset shards, or container images were downloaded. Resource availability does not establish compatibility, scientific validity, independent reproduction, or peer review.
 
 ## What was checked
 

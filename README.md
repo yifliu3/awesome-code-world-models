@@ -13,9 +13,9 @@
 
 </div>
 
-**726 papers** and **24 project releases**.
+**742 papers** and **24 project releases**.
 
-**Last literature search: December 29, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
+**Last literature search: December 30, 2026.** This is a curated snapshot, not an exhaustive survey or an automatically maintained feed.
 
 ## Contents
 
@@ -79,8 +79,8 @@ Official projects connected to code-defined worlds, including projects without a
 
 | Project | Organization | Verified on | Official resources | Release status |
 | :--- | :--- | :--- | :--- | :--- |
+| **CodeWM-RL: Training a Small Language Model to Write Executable World Models from Verifier Feedback** | HKBU Knowledge Computation Lab | 2026-12-30 | [Repository](https://github.com/HKBU-KnowComp/CodeWM-RL) · [LoRA adapters](https://huggingface.co/HKBU-KnowComp/CodeWM-RL) · [Data and evaluation logs](https://huggingface.co/datasets/HKBU-KnowComp/CodeWM-RL) | Synthesis, replay verification, training, planning, and evaluation source plus adapter/data file listings are available. Requires separate base models and dependencies; closed-model traces and frontier-distilled adapters are omitted. The dataset viewer reports a schema error, although file listings are accessible. The associated paper is now listed under learning executable dynamics; arXiv v1 is December 28, 2026. No end-to-end reproduction verified. |
 | **AeroWorld-Agent** | FishBall30 | 2026-12-28 | [Repository](https://github.com/FishBall30/AeroWorld-Agent) · [Rule synthesis](https://github.com/FishBall30/AeroWorld-Agent/blob/main/agents/agent2_synthesizer.py) · [Predictive scheduler](https://github.com/FishBall30/AeroWorld-Agent/blob/main/downstream_mpc/wm_mpc_controller.py) | Synthetic aerial-network simulator, constrained rule synthesis, bounded Z3 checks, rollout planning, tests, and desktop source are available. CPU examples have installation instructions; optional neural training requires separate weights and GPU dependencies. Verification covers declared local abstractions, not complete network behavior or real deployments. No standalone arXiv paper or end-to-end run verified. |
-| **CodeWM-RL: Training a Small Language Model to Write Executable World Models from Verifier Feedback** | HKBU Knowledge Computation Lab | 2026-12-27 | [Repository](https://github.com/HKBU-KnowComp/CodeWM-RL) · [LoRA adapters](https://huggingface.co/HKBU-KnowComp/CodeWM-RL) · [Data and evaluation logs](https://huggingface.co/datasets/HKBU-KnowComp/CodeWM-RL) | Synthesis, replay verification, training, planning, and evaluation source plus adapter/data file listings are available. Requires separate base models and dependencies; closed-model traces and frontier-distilled adapters are omitted. The dataset viewer reports a schema error, although file listings are accessible. No standalone arXiv paper or end-to-end reproduction verified. |
 | **World2Code (formerly inverseCWM)** | Westlake AGI Lab and Zhejiang University | 2026-12-26 | [Project](https://kevinwang363.github.io/World2Code/) · [Demo repository](https://github.com/Westlake-AGI-Lab/World2Code) · [Runtime source](https://github.com/Westlake-AGI-Lab/World2Code/tree/main/runtime) | Six browser worlds, live-control runtimes, proxy recordings, and rendering prompts are available. Full agent source is coming soon; rendered comparison films remain prerecorded. The former project page directs here, and the old repository is unavailable. The associated paper has a December 24, 2026 arXiv v1; no reconstruction pipeline or demo was executed. |
 | **StreamRender-H3** | NVIDIA | 2026-12-25 | [Project](https://nvlabs.github.io/Sana/Sol-Engine/StreamRender-H3/) · [Runtime source](https://github.com/NVlabs/Sana/tree/sol-engine/models/streamrender_h3) · [Model assets](https://huggingface.co/Efficient-Large-Model/StreamRender-H3) | Engine, streaming runtime, causal decoder, and deployment source plus model-file listings are available. The default deployment uses eight GPUs and requires substantial model assets and compatible CUDA kernels. The associated paper is now listed under adjacent renderers; arXiv v1 is December 23, 2026. No deployment was reproduced. |
 | **CWM-MemBench** | langzirui3-sys | 2026-12-23 | [Repository](https://github.com/langzirui3-sys/CWM-MemBench) · [Evaluation source](https://github.com/langzirui3-sys/CWM-MemBench/tree/main/v1) · [Renderer-independent contract](https://github.com/langzirui3-sys/CWM-MemBench/blob/main/v3/DATA_CONTRACT_V3.md) | Scoring code, protocol manifests, scene-construction scripts, adapters, and tests are available. Original videos, depth/mask assets, and model weights are omitted; evaluation requires external assets and scorer dependencies. Diagnostic revisit scores use first-visit references rather than external real-world truth. No standalone paper or end-to-end reproduction verified. |
@@ -151,6 +151,21 @@ Official projects connected to code-defined worlds, including projects without a
 **Streaming Code World Model** extends CWM with causal proxy-conditioned chunk generation and few-step distillation. It is tracked as a separate author-maintained extension, not as the original CWM paper's official repository.
 
 ## Code-driven world evolution and physical reasoning
+
+- **[2026-12-28] Evo4D: Agentic Evolution of Seen & Unseen 4D Worlds for Video Generation** — `Core`\
+  Builds and extends a shared Blender scene program, advances scripted and simulated events while they are off-screen, and uses a separate critic to revise geometry and motion before rendering synchronized camera views.\
+  [Paper](https://arxiv.org/abs/2612.45392) · [Project](https://jzr99.github.io/Evo4D/)\
+  *Scope and release note: Combines authored motion with existing physics solvers; it does not infer general transition laws. The project presents demonstrations and GloMo-Bench results, but no implementation or benchmark download was verified.*
+
+- **[2026-12-28] Reelvolve: Recursively Self-Evolving Code-Video Agents** — `Core`\
+  Uses controlled experiments and trace replay to revise reusable scene-programming tools and video-conditioning workflows, carrying accepted programs and production lessons across tasks.\
+  [Paper](https://arxiv.org/abs/2612.45391) · [Project](https://reelvolve.github.io/) · [Repository](https://github.com/merrick-lei/reelvolve)\
+  *Scope and release note: Evolves the construction and rendering workflow for executable 3D scenes. Inference, evaluation, evolution, and replay source are available; CVRSI-Bench remains forthcoming. Full runs require Python 3.12, browser/sandbox dependencies, and external language/video services.*
+
+- **[2026-12-26] Beyond Code or Pixels: Spatiotemporal Orchestration for Controllable Long-Form Video Generation** — `Core`\
+  Maintains a scene graph, timeline, and event history across shots, routes editable layers through programmatic rendering or video synthesis, and checks both against shared spatial and temporal constraints.\
+  [Paper](https://arxiv.org/abs/2612.42579)\
+  *Scope and release note: Polyphony preserves authored scene state and motion across edits and continuations rather than learning physical laws. No official implementation destination was verified.*
 
 - **[2026-12-24] World2Code: Rethinking the Role of Video Diffusion in Code World Models** — `Core`\
   Reconstructs object state, physical properties, interaction programs, and actor policies from video, tests counterfactual rollouts in a shared physics engine, and incorporates newly generated content into the executable world as interaction demands grow.\
@@ -541,6 +556,31 @@ Official projects connected to code-defined worlds, including projects without a
   [Paper](https://arxiv.org/abs/2405.07761) · [Repository](https://github.com/menggedu/EDL)
 
 ## Learning executable dynamics and planning
+
+- **[2026-12-28] SimProgrammer: Simulating Human Behaviors with LLM-generated Programs** — `Core`\
+  Generates task environments and behavioral programs from descriptions and participant records, checks the environment by replaying observed actions and feedback, and fits and revises decision rules on separate data splits.\
+  [Paper](https://arxiv.org/abs/2612.45002) · [Placeholder repository](https://github.com/ntt-dkiku/sim-programmer)\
+  *Scope and release note: Synthesizes executable action/feedback rules and models human decisions within them; behavioral fit does not establish causal validity. The paper-linked repository is empty, so no runnable release was verified.*
+
+- **[2026-12-28] CodeWM-RL: Training a Small Language Model to Write Executable World Models from Verifier Feedback** — `Core`\
+  Trains small language models to synthesize state-transition and reward programs from exploration logs, balances replay feedback across rare effects, and selects program pairs for downstream planning.\
+  [Paper](https://arxiv.org/abs/2612.44518) · [Repository](https://github.com/HKBU-KnowComp/CodeWM-RL) · [LoRA adapters](https://huggingface.co/HKBU-KnowComp/CodeWM-RL) · [Data and evaluation logs](https://huggingface.co/datasets/HKBU-KnowComp/CodeWM-RL)\
+  *Scope and release note: Uses separate training choices for state and outcome code. Source and adapter/data listings are available with external base-model and dependency requirements; closed-model traces and some distilled adapters are omitted. The already tracked project release is not counted again.*
+
+- **[2026-12-28] Harnessing General Foundation Models as World Models** — `Core`\
+  Routes physical predictions through reusable local programs, a frozen foundation model, or a blend, and tests proposed program extensions against past interactions before retaining them for later queries.\
+  [Paper](https://arxiv.org/abs/2612.44233)\
+  *Scope and release note: Models structured physical observations using explicit predictors and fitted parameters. Reported gains from library expansion vary across settings; the evidence does not establish a general advantage from recursive revision. No paper-specific implementation destination was verified.*
+
+- **[2026-12-26] AInur: Planetary-Scale Societal Simulation Without Per-Agent LLMs** — `Core`\
+  Calibrates a mechanistic population simulator, uses anonymized residuals to propose symbolic rate updates, and evaluates policy interventions across coupled sectors and stress scenarios.\
+  [Paper](https://arxiv.org/abs/2612.42560)\
+  *Scope and release note: Combines specified agent-based dynamics with selected mechanism updates rather than synthesizing unrestricted world programs. Population-scale forecasts and policy checks remain conditional on the model; no official implementation destination was verified.*
+
+- **[2026-12-25] 3DProgramWorld: Learning Programmatic World Models for Dense 3D Dynamics** — `Core`\
+  Writes action-conditioned 3D point-dynamics programs together with their fitting routines, tests them on recorded interactions, and uses error analysis and targeted experiments to revise physical rules before freezing the predictor.\
+  [Paper](https://arxiv.org/abs/2612.41623)\
+  *Scope and release note: The resulting program predicts point motion from observations and robot actions without calling an LLM or simulator at inference. This is executable dynamics learning, not merely a policy program. No official implementation destination was verified.*
 
 - **[2026-12-24] PhysBarrier-WM: Division-Free Polytope Control Barriers, Stateless Antithetic Dithering, and Structure-Preserving Online World Models** — `Core`\
   Updates compliance, mass, stiffness, and disturbance terms in an explicit robot–object contact model from observed residuals, preserving the separation between direct robot actuation and contact-mediated object motion for predictive control.\
@@ -971,6 +1011,31 @@ Official projects connected to code-defined worlds, including projects without a
 
 These papers construct executable environments; their goals differ from identifying unknown transition dynamics through interaction.
 
+- **[2026-12-28] SimFoundry: Closed-Loop Simulation Generation with Embodied Program Validation** — `Construction`\
+  Reconstructs manipulation-ready assets and contact semantics from images, then iterates between program generation, static review, and physical rollout diagnosis to produce cross-embodiment simulation trajectories.\
+  [Paper](https://arxiv.org/abs/2612.44077)\
+  *Scope and release note: Constructs assets and executable task simulations using supplied physics engines; it does not learn general dynamics. No official implementation destination was verified.*
+
+- **[2026-12-28] CodeVFX: Programmable Proxies for Controllable and Editable Visual Effects** — `Construction`\
+  Represents visual effects as persistent Three.js programs with editable timing, placement, and appearance, and uses their proxy videos to condition a renderer while preserving accepted requirements across revisions.\
+  [Paper](https://arxiv.org/abs/2612.44984)\
+  *Scope and release note: Programs specify scene evolution and effect choreography rather than discovering physical laws. The paper describes paired training data and renderer adaptation, but no paper-specific implementation or dataset destination was verified.*
+
+- **[2026-12-27] WorldClaw 2.0: Agentic Generation of Interactive 3D Worlds** — `Construction`\
+  Builds terrain, assets, articulated objects, and characters from a shared world script, then revises them using rendered inspections and MuJoCo interaction tests for offline verification and live exploration.\
+  [Paper](https://arxiv.org/abs/2612.43629) · [Project](https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw/) · [Announcement repository](https://github.com/Tencent-Hunyuan/Hunyuan3D-WorldClaw)\
+  *Scope and release note: The paper has its own arXiv identifier, distinct from WorldClaw 1.0. The project provides demonstrations; its repository announces the Hy3D MCP Creative Workshop as coming soon, without a verified runnable 2.0 construction release.*
+
+- **[2026-12-25] Code2World2Action: Code-Guided World Action Models** — `Construction`\
+  Builds a physics twin from an RGB-D observation, revises a task program through simulated execution and checks, and renders a successful rollout as guidance for a world-action model using live robot observations.\
+  [Paper](https://arxiv.org/abs/2612.42338)\
+  *Scope and release note: Coding-WAM constructs and verifies an executable scene and plan; the downstream learned video/action model remains a separate component. Existing physics supplies transitions. No official implementation destination was verified.*
+
+- **[2026-12-24] The Laboratory as a World Model: An Agentic Physical AI Platform for Science** — `Construction`\
+  Combines procedural laboratory object models, instrument-state records, and protocol evidence with articulated simulation; robot practice and hardware feedback refine skills and calibrate modeled contact forces.\
+  [Paper](https://arxiv.org/abs/2612.43759)\
+  *Scope and release note: LabWM uses executable scene functions and supplied physical mechanisms, alongside perception and instrument-use agents. The arXiv v1 date is December 24, 2026. No official implementation destination was verified.*
+
 - **[2026-12-23] Video Editing is a Coding Problem: Editing Videos via 3D Scene Programs** — `Construction`\
   Reconstructs a video as a reusable 3D scene program, edits geometry, cameras, animation, and physical interactions through code, and separates fast structural previews from slower video-rendering feedback. The scene can be reused for successive editing instructions.\
   [Paper](https://arxiv.org/abs/2612.39604) · [Project](https://nagara214.github.io/video-editing-as-coding/) · [Repository](https://github.com/nagara214/video-editing-as-coding)\
@@ -1055,6 +1120,11 @@ These papers construct executable environments; their goals differ from identify
   Uses a simulator-connected agent to construct and revise reservoir models, run alternative injection scenarios, and compare monitoring choices against forecast uncertainty in a synthetic storage study.\
   [Paper](https://arxiv.org/abs/2612.28434) · [Framework repository](https://github.com/SINTEF-agentlab/makker)\
   *Scope and release note: JutulDarcy supplies the flow equations; a researcher guides the study while the agent writes model and analysis scripts. The paper-linked Makker framework and release are available, but this check did not reproduce the study or verify its complete archived session.*
+
+- **[2026-12-17] Ego2Robot: Generating Object-Centric Robot Demonstrations from Egocentric Videos with Astra** — `Construction`\
+  Recovers object-centered goals and contact constraints from human video, builds local MuJoCo interactions for active bodies, and composes verified robot replays with a registered photographic background.\
+  [Paper](https://arxiv.org/abs/2612.28251) · [Project](https://spencerjlsun.github.io/ego2robot-sim/) · [Repository](https://github.com/spencerjlsun/ego2robot-sim)\
+  *Scope and release note: Models selected interactions rather than reconstructing a complete physical scene. Conversion, replay, verification, and recorded study resources are available; MuJoCo, source assets, model access, and rendering dependencies are required.*
 
 - **[2026-12-16] LidarCity: LiDAR Simulation in a Procedurally Generated World** — `Construction`\
   Uses coding agents to reconstruct driving scenes, collect regional assets, and tune a procedural city generator; animated objects and sensor raycasting turn generated scenes into 4D LiDAR simulations.\
@@ -2491,6 +2561,11 @@ These works are included for their explicit transition representations and verif
 
 ## Benchmarks and evaluation
 
+- **[2026-12-28] webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?** — `Benchmark`\
+  Tests whether agents can reconstruct live applications through black-box interaction, using linked checks of browser behavior, service responses, and persistent database changes to reject frontend-only replicas.\
+  [Paper](https://arxiv.org/abs/2612.44359) · [Project](https://webprogrambench.com/) · [Repository](https://github.com/NJUNLP/webProgramBench)\
+  *Scope and release note: Evaluates executable application behavior rather than screenshot matching alone. The paper covers 40 applications; released image catalogs cover 20. Harness and evaluation source are available, requiring Docker, PostgreSQL, model services, and access to external GHCR images.*
+
 - **[2026-12-24] 3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements** — `Benchmark`\
   Tests generated browser games against the requirements still active at each saved build, using prepared states, player inputs, and observed effects to track regressions and distinguish requested rule changes from failures.\
   [Paper](https://arxiv.org/abs/2612.41291) · [Project](https://3dgameagentbench.github.io/) · [Repository](https://github.com/suyoumo/3DGameAgentBench)\
@@ -3206,6 +3281,11 @@ These works are included for their explicit transition representations and verif
 Also see **CWMB** in the GIF-MCTS paper, **CombatStateBench** in Programmable World Model, and **Code4D** in Code2Worlds. These are not counted as additional papers.
 
 ## Adjacent renderers, perspectives, and data engines
+
+- **[2026-12-25] ProxyAnything: Scalable Video-to-Proxy Synthesis for Code World Models** — `Perspective`\
+  Learns to convert footage into simplified geometry proxies, filters misaligned training pairs using motion, and trains a renderer that can subsequently follow proxies produced by executable Three.js scenes.\
+  [Paper](https://arxiv.org/abs/2612.42000) · [Project](https://wangpuyi.github.io/ProxyAnything-page/) · [Placeholder repository](https://github.com/wangpuyi/ProxyAnything)\
+  *Scope and release note: A data and rendering pipeline explicitly connected to code-defined worlds; it does not recover executable dynamics from the source videos. The repository says code awaits approval, and no downloadable model or dataset release was verified.*
 
 - **[2026-12-24] PixRenderer: VAE-Free Streaming Generative Reference Rendering** — `Perspective`\
   Renders streaming geometry proxies with a compact structure encoder, a causal video backbone, and a decoder that maps backbone features directly to pixels; an adherence control adjusts how closely output follows the proxy.\
